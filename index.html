@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Calculator">
-<!-- BUILD 2026-12-30-1739 -->
-<meta name="build" content="2026-12-30-1739">
+<!-- BUILD 2026-12-30-1804 -->
+<meta name="build" content="2026-12-30-1804">
 <script>
 /* the chosen look, before anything is drawn, so the other one never flashes */
 try { const l = localStorage.getItem('sci-calc-look'); if (l === 'dark' || l === 'auto') document.documentElement.dataset.look = l; } catch {}
@@ -196,6 +196,7 @@ body.easy{--padh:var(--easyh)}
 .none{color:var(--dim);padding:24px 0}
 .tile small:empty{display:none}.tile:disabled{opacity:.4}
 .tiles.two,.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.modes{display:grid;gap:9px;margin-top:4px}.modes .tile{min-height:55px}.modes b{font-size:16px;font-weight:700}
+.fours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 9px}.fours .tile{min-height:62px;padding:7px 2px 6px;gap:3px}.fours svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.fours b{font-size:13px;font-weight:650}
 .tile[aria-pressed=true]{background:var(--eq);color:var(--eqt)}.tile[aria-pressed=true] small{color:inherit}.tile[aria-pressed=true] .kc{fill:currentColor}
 #panel .kc{fill:var(--alt)}
 #upd{position:absolute;z-index:6;left:50%;top:calc(var(--top) + 56px);transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;color:var(--eqt);background:var(--eq);border-radius:22px;box-shadow:0 3px 14px rgba(0,0,0,.35)}#upd button{min-height:44px;padding:0 4px 0 18px;font-size:15px;font-weight:650}#upd #updX{min-width:44px;padding:0 6px 0 0}
@@ -208,7 +209,7 @@ body.med{--padh:calc(clamp(212px,33vh,290px) + max(var(--bot),10px))}
 #med h3,.mq{font-size:14px;font-weight:600;color:var(--dim);margin:14px 2px 4px}.mq{font-weight:500;font-size:13px;margin:18px 2px 4px}
 .ml{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:baseline;width:100%;min-height:58px;padding:9px 14px;margin:0 0 7px;text-align:left;border-radius:14px;background:var(--tile);box-shadow:var(--press)}.ml b{font-size:17px;font-weight:650}.ml span{font-size:14px;text-align:right;color:var(--dim)}.ml small{grid-column:1/3;font-size:14px;color:var(--dim)}.ml:active{opacity:.6}.ml[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--eq)}
 #medh{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 max(14px,env(safe-area-inset-right,0px)) 2px max(16px,env(safe-area-inset-left,0px))}#medh button{width:40px;height:44px;margin-left:-12px;display:grid;place-items:center}#medh svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}#medh h2{font-size:19px;font-weight:700;margin:0;white-space:nowrap}#medh span{font-size:14px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body.med #panel{height:min(66vh,470px)}.turn .face{order:-1}
+body.med #panel{height:min(66vh,470px)}
 .mh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px}.mh .mt{display:grid;grid-template:auto auto/minmax(0,1fr);gap:0;padding:5px 2px 3px 12px!important}.mh .mn{font-size:13px;white-space:nowrap}.mh .mn i{font-size:12px;margin-left:5px}.mh .mv{justify-self:start;margin-left:-3px;min-height:28px;min-width:20px}.mh .mu{min-width:0;padding:0 12px 6px 0!important;align-self:end}.mh .me{padding-left:4px;font-size:13px}
 .mf{display:flex;align-items:stretch;min-height:46px;margin-bottom:6px;border-radius:12px;background:var(--tile);box-shadow:0 1px 1px light-dark(rgba(10,24,30,.12),rgba(0,0,0,.3));overflow:hidden}.mf.on{box-shadow:inset 0 0 0 2px var(--eq)}
 .mt{flex:1;display:flex;align-items:center;gap:8px;padding:0 4px 0 14px!important;text-align:left}.mn{flex:1;font-size:15px;font-weight:550;line-height:1.25}.mn i{font-style:normal;font-weight:450;font-size:12.5px;color:var(--dim);margin-left:7px;white-space:nowrap}.mf>.mn{align-self:center;padding-left:14px}
@@ -7919,7 +7920,7 @@ function replay(d) {
 }
 function open(k) {
   const h = S.hist[k], m = MODES[h.m] ? h.m : 'comp';
-  if (S.easy && m !== 'comp') setEasy(false, m);
+  if (S.easy && m !== 'comp') { S.last = 'easy'; setEasy(false, m); }
   if (m !== S.mode || view() !== 'calc') { setMode(m); if (S.tab[m] !== undefined && m !== 'eqn' && m !== 'tab') S.tab[m] = 'calc'; else if (view() !== 'calc') setMode('comp'); }
   if (m === 'base' && h.b && h.b !== S.base) { S.base = h.b; buildPad(); }
   if (m === 'cplx') S.polar = !!h.p; if (h.a && uses(h.row, ANGLED)) S.set.angle = h.a;
@@ -8202,7 +8203,7 @@ const FACE = {
   med: { t: 'Medical', th: 'สูตรแพทย์', i: '<path d="M6 3.500H4.500V9a4.500 4.500 0 0 0 9 0V3.500H12M9 13.500V16a4.500 4.500 0 0 0 9 0v-2.500"/><circle cx="18" cy="11.300" r="2.200"/>' },
   ped: { t: 'Pediatric', th: 'สูตรเด็ก', i: '<circle cx="12" cy="12.500" r="8.500"/><path d="M12 4c-1.300 1-1.200 3 .5 3 1 0 1.500-.8 1.300-1.500M9 12h.01M15 12h.01M9 15.500c1.700 1.700 4.300 1.700 6 0"/>' },
 };
-const face = () => S.med || (S.easy ? 'easy' : 'sci'), inFace = (f, id) => !!id && Medical.FACES[f].groups.some(g => g[1].includes(id));
+const ORDER = ['sci', 'easy', 'med', 'ped'], face = () => S.med || (S.easy ? 'easy' : 'sci'), inFace = (f, id) => !!id && Medical.FACES[f].groups.some(g => g[1].includes(id));
 const icon = (f, more = '') => `<svg viewBox="0 0 24 24"${more}>${FACE[f].i}</svg>`;
 /* a tap goes to the one used before */
 const other = () => S.last !== face() && FACE[S.last] ? S.last : face() === 'sci' ? 'easy' : 'sci';
@@ -8211,15 +8212,16 @@ function setFace(f) {
   if (Medical.FACES[f]) { S.med = f; startCalc(S.mid[f]); buildPad(); }
   else { S.med = null; if (S.easy !== (f === 'easy')) setEasy(f === 'easy'); else buildPad(); }
 }
-function faceButton() { const o = other(); $('easy').setAttribute('aria-label', `เปลี่ยนเป็น ${FACE[o].t} กดค้างเพื่อเลือกโหมด`); fill('easy', icon(o)); }
+/* the button shows the one in use, and only this line draws it */
+function faceButton() { $('easy').setAttribute('aria-label', `โหมด ${FACE[face()].t} แตะเพื่อไป ${FACE[other()].t} กดค้างเพื่อเลือกโหมด`); fill('easy', icon(face())); }
 function goFace(f) { setFace(f); closePanel(); render(); persist(); }
 { /* press and hold the button, slide to one of the four, lift. Lifting where it began leaves the list open to tap; lifting anywhere else puts it away. */
-  const b = $('easy'), list = $('faces'), order = ['sci', 'easy', 'med', 'ped']; let p = null, timer = 0, hot = null, eaten = 0;
+  const b = $('easy'), list = $('faces'); let p = null, timer = 0, hot = null, eaten = 0;
   const shut = () => { clearTimeout(timer); timer = 0; list.hidden = true; hot = null; b.setAttribute('aria-expanded', 'false'); };
   const mark = f => { if (f === hot) return; hot = f; for (const r of list.children) r.classList.toggle('hot', r.dataset.face === f); if (f) buzz(); };
   const show = () => {
     clearTimeout(timer); timer = 0; if (!list.hidden) return;
-    list.innerHTML = order.map(f => `<button type="button" role="menuitemradio" data-face="${f}" aria-checked="${face() === f}">${icon(f)}<b>${FACE[f].t}</b><small>${FACE[f].th}</small></button>`).join(''); list.hidden = false;
+    list.innerHTML = ORDER.map(f => `<button type="button" role="menuitemradio" data-face="${f}" aria-checked="${face() === f}">${icon(f)}<b>${FACE[f].t}</b><small>${FACE[f].th}</small></button>`).join(''); list.hidden = false;
     const r = b.getBoundingClientRect(), a = $('app').getBoundingClientRect(), w = list.offsetWidth; list.style.left = Math.max(8, Math.min(a.width - w - 8, r.left - a.left + r.width / 2 - w / 2)) + 'px'; list.style.top = r.bottom - a.top + 4 + 'px'; b.setAttribute('aria-expanded', 'true');
   };
   const under = e => [...list.children].find(r => { const q = r.getBoundingClientRect(); return e.clientX > q.left - 28 && e.clientX < q.right + 28 && e.clientY >= q.top && e.clientY < q.bottom; })?.dataset.face || null;
@@ -8302,7 +8304,7 @@ function medPage() {
 function renderMed() {
   const cl = document.body.classList, c = calcNow(), box = $('med'), y = box.scrollTop, first = box.hidden;
   for (const x of ['shift', 'alpha', 'hyp', 'easy', 'v-grid', 'v-list', 'fm']) cl.remove(x); cl.add('med'); cl.toggle('mhome', !c);
-  for (const id of ['angle', 'flag', 'mem', 'lcd', 'hist', 'loupe']) $(id).hidden = true; $('mode').textContent = Medical.FACES[S.med].n; box.hidden = false; $('medh').hidden = !c;
+  for (const id of ['angle', 'flag', 'mem', 'lcd', 'loupe']) $(id).hidden = true; $('hist').disabled = true; $('mode').textContent = Medical.FACES[S.med].n; box.hidden = false; $('medh').hidden = !c;
   if ($('pad').hidden !== !c) { $('pad').hidden = !c; layTaps(); $('taps').hidden = !c || !taps.length; }
   $('undo').disabled = !MD.undo.length; $('redo').disabled = !MD.redo.length;
   if (!fill('med', c ? medPage() : medList()) && !first) return; box.scrollTop = y;
@@ -8310,7 +8312,7 @@ function renderMed() {
   if (low > q.bottom - (on.matches('.mr') ? 0 : st) - 6) box.scrollTop += low - q.bottom + (on.matches('.mr') ? 0 : st) + 6; else if (r.top < q.top) box.scrollTop -= q.top - r.top + 4;
 }
 function leaveMed() {
-  document.body.classList.remove('med', 'mhome'); $('med').hidden = $('medh').hidden = true; for (const id of ['lcd', 'hist', 'pad']) $(id).hidden = false; $('taps').hidden = !taps.length;
+  document.body.classList.remove('med', 'mhome'); $('med').hidden = $('medh').hidden = true; for (const id of ['lcd', 'pad']) $(id).hidden = false; $('hist').disabled = false; $('taps').hidden = !taps.length;
   Object.assign(MD, { inp: {}, k: null, undo: [], redo: [] }); clearTimeout(MD.hush); MD.hush = 0; fill('med', '');
 }
 $('medh').addEventListener('click', e => { if (e.target.closest('button')) openCalc(null); });
@@ -8416,7 +8418,6 @@ function render() {
   $('mem').textContent = inds; $('mem').hidden = !inds || !$('flag').hidden;
   if (S.easy) $('mem').hidden = true;
   $('angle').textContent = ANGLE[S.set.angle]; $('angle').hidden = S.easy; $('mode').textContent = S.easy ? 'SIMPLE' : MODES[S.mode][0]; cl.toggle('easy', S.easy);
-  fill('easy', S.easy ? '<svg viewBox="0 0 24 24"><path d="M2.500 13.500h2.700l3 6L12.500 4.500h9M14.500 10.500l5.500 7M20 10.500l-5.500 7"/></svg>' : '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.700 7.500h6.600M9 12.500h.01M15 12.500h.01M9 16.700h.01M15 16.700h.01"/></svg>');
   $('undo').disabled = !S.undo.length; $('redo').disabled = !S.redo.length;
   for (const b of $('pad').querySelectorAll('button')) {
     b.setAttribute('aria-label', S.shift && b.dataset.sn || S.alpha && b.dataset.an || b.dataset.n);
@@ -8616,7 +8617,7 @@ const DATA = { eq: ['สมการ', () => Object.values(S.eq).some(c => c.som
 const wipes = () => S.easy ? `<div class="set"><p>ล้างข้อมูล</p><div>${wipe('hist', 'ประวัติ', S.hist.length)}</div></div>` : `<div class="set"><p>ล้างข้อมูล</p><div>${wipe('hist', 'ประวัติ', S.hist.length)}${wipe('vars', 'ตัวแปร', Object.keys(S.vars).length)}${Object.entries(DATA).map(([k, [t, has]]) => wipe(k, t, has())).join('')}</div></div>`;
 const PANELS = {
   meds: ['สูตร', () => medList()],
-  mode: ['โหมด', () => `<div class="modes${S.med ? ' turn' : ''}">${Object.entries(MODES).map(([k, [en, th]]) => `<button class="tile" type="button" data-mode="${k}" aria-pressed="${face() === 'sci' && S.mode === k}"><b>${en}</b><small>${th}</small></button>`).join('')}${['easy', 'med', 'ped'].map(k => `<button class="tile face" type="button" data-mode="${k}" aria-pressed="${face() === k}"><b>${FACE[k].t.toUpperCase()}</b><small>${FACE[k].th}</small></button>`).join('')}</div>`],
+  mode: ['โหมด', () => `<div class="fours">${ORDER.map(k => `<button class="tile" type="button" data-mode="${k}" aria-pressed="${face() === k}">${icon(k)}<b>${FACE[k].t}</b></button>`).join('')}</div><div class="modes">${Object.entries(MODES).map(([k, [en, th]]) => `<button class="tile" type="button" data-mode="${k}" aria-pressed="${face() === 'sci' && S.mode === k}"><b>${en}</b><small>${th}</small></button>`).join('')}</div>`],
   stype: ['ชนิดของสถิติ', () => `<div class="modes">${TYPES.map(([k, l, th]) => `<button class="tile" type="button" data-st="${k}" aria-pressed="${S.st.type === k}">${label(l, 18)}<small>${th}</small></button>`).join('')}</div><div class="set"><p>คอลัมน์ความถี่ FREQ</p><div>${btn('freq', 'true', 'เปิด', S.st.freq)}${btn('freq', 'false', 'ปิด', !S.st.freq)}</div></div>`],
   dtype: ['ชนิดของการแจกแจง', () => `<div class="modes">${DTYPES.map(([k, l, th]) => `<button class="tile" type="button" data-dt="${k}" aria-pressed="${S.dist.type === k}"><b>${l}</b><small>${th}</small></button>`).join('')}</div>`],
   consts: ['ค่าคงที่ทางวิทยาศาสตร์', () => `<input id="q" type="search" placeholder="ค้นหาชื่อหรือสัญลักษณ์" aria-label="ค้นหาค่าคงที่" autocomplete="off" autocorrect="off" spellcheck="false"><div id="clist">${constList('')}</div>`],
