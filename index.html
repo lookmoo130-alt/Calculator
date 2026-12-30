@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Calculator">
-<!-- BUILD 2026-12-30-1458 -->
-<meta name="build" content="2026-12-30-1458">
+<!-- BUILD 2026-12-30-1532 -->
+<meta name="build" content="2026-12-30-1532">
 <script>
 /* the chosen look, before anything is drawn, so the other one never flashes */
 try { const l = localStorage.getItem('sci-calc-look'); if (l === 'dark' || l === 'auto') document.documentElement.dataset.look = l; } catch {}
@@ -7764,7 +7764,7 @@ const label = (l, size) => typeof l === 'string' ? (l[0] === '<' ? l : `<span>${
 /* a low row for brackets, root, powers and the cursor; under it large keys: digits, the four operations, percent and sign */
 const EASYPAD = [
   ['open', X('('), 'วงเล็บเปิด', 'z'], ['close', X(')'), 'วงเล็บปิด', 'z'], ['sqrt', [{ t: 'sqrt', x: [box] }], 'รากที่สอง', 'z'], ['sq', [...V('x'), P(['2'])], 'ยกกำลังสอง', 'z'], ['pow', [...V('x'), P(V('y'))], 'ยกกำลัง', 'z'], ['left', arrow(TIP.left[0]), TIP.left[1], 'z'], ['right', arrow(TIP.right[0]), TIP.right[1], 'z'],
-  ['ac', 'AC', 'ล้าง', 'r'], ['del', '<svg viewBox="0 0 30 24" width="34" height="27" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 4.5H25a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H10.2a2 2 0 0 1-1.5-.7L3 12l5.700-6.800a2 2 0 0 1 1.500-.7ZM14.500 9l6 6m0-6-6 6"/></svg>', 'ลบทีละตัว', 'r'], ['pc', X('%'), 'เปอร์เซ็นต์', 'o'], ['div', X('÷'), 'หาร', 'o'],
+  ['del', '<svg viewBox="0 0 30 24" width="34" height="27" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 4.5H25a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H10.2a2 2 0 0 1-1.5-.7L3 12l5.700-6.800a2 2 0 0 1 1.500-.7ZM14.500 9l6 6m0-6-6 6"/></svg>', 'ลบทีละตัว', 'r'], ['ac', 'AC', 'ล้าง', 'r'], ['pc', X('%'), 'เปอร์เซ็นต์', 'o'], ['div', X('÷'), 'หาร', 'o'],
   ...['789×', '456-', '123+'].flatMap(r => [...r].map(c => /\d/.test(c) ? ['d' + c, [c], c, 'n'] : c === '×' ? ['mul', X('×'), 'คูณ', 'o'] : c === '-' ? ['sub', X('−'), 'ลบ', 'o'] : ['add', X('+'), 'บวก', 'o'])),
   ['pm', '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7.500h7M7.500 4v7M18 4.500 6.500 19.500M13.500 17h7"/></svg>', 'เปลี่ยนเครื่องหมายบวกลบ', 'n'], ['d0', ['0'], '0', 'n'], ['dot', ['.'], 'จุดทศนิยม', 'n'], ['eq', X('='), 'เท่ากับ', 'q'],
 ];
