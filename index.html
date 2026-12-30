@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <title>Calculator</title>
 <meta name="description" content="Scientific and simple calculator">
-<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="touch-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Calculator">
-<!-- BUILD 2026-12-30-1421 -->
-<meta name="build" content="2026-12-30-1421">
+<!-- BUILD 2026-12-30-1458 -->
+<meta name="build" content="2026-12-30-1458">
 <script>
 /* the chosen look, before anything is drawn, so the other one never flashes */
 try { const l = localStorage.getItem('sci-calc-look'); if (l === 'dark' || l === 'auto') document.documentElement.dataset.look = l; } catch {}
@@ -39,8 +39,8 @@ try { const l = localStorage.getItem('sci-calc-look'); if (l === 'dark' || l ===
 --alt:light-dark(#0f4f46,#8fdcc8);--key:light-dark(#c9fcee,#a8f6e2);--red:light-dark(#8f2624,#f2a89f);--redk:light-dark(#ffe3dd,#ffc6bd);--redn:light-dark(#9c1c1c,#fff0ed);--altn:light-dark(#00625a,#d6fdf2);--tile:light-dark(#f6f6f8,#41444a);
 --press:0 1px 1px light-dark(rgba(10,24,30,.16),rgba(0,0,0,.4)),0 2px 5px light-dark(rgba(10,24,30,.13),rgba(0,0,0,.28)),inset 0 .5px 0 light-dark(transparent,rgba(255,255,255,.13));--dip:.88;--ease:cubic-bezier(.2,.8,.3,1);
 --ui:-apple-system,"SF Pro Text","Noto Sans Thai","Sukhumvit Set",Thonburi,Loma,system-ui,sans-serif;--math:"STIX Two Text","Times New Roman",serif;
---strip:21px;--lift:3px;--drop:2px;--padh:calc(clamp(420px,63vh,620px) + 41px);--easyh:clamp(330px,61vh,560px);--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
-@supports(height:1dvh){:root{--padh:calc(clamp(420px,63dvh,620px) + 41px);--easyh:clamp(330px,61dvh,560px)}}
+--strip:21px;--lift:3px;--drop:2px;--padh:calc(clamp(420px,63vh,620px) + 41px);--easyh:calc(clamp(330px,61vh,560px) + 52px);--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+@supports(height:1dvh){:root{--padh:calc(clamp(420px,63dvh,620px) + 41px);--easyh:calc(clamp(330px,61dvh,560px) + 52px)}}
 @media(prefers-color-scheme:dark){:root{--dip:1.25}}
 :root[data-theme=light]{color-scheme:light;--dip:.88}:root[data-theme=dark]{color-scheme:dark;--dip:1.25}
 /* the look chosen in the calculator stands above the device's and the frame's; without these two it follows them */
@@ -124,10 +124,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mark);outline-o
 
 .keys{grid-area:2/1;display:grid;grid-template-columns:repeat(210,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr)) repeat(4,minmax(0,1.06fr));gap:1px 0;height:var(--padh);
 padding:4px max(9px,env(safe-area-inset-right,0px)) calc(max(var(--bot),10px) + 8px) max(9px,env(safe-area-inset-left,0px))}
-/* the simple keypad: twenty large keys */
-.keys.easy{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:9px;padding-top:10px;padding-left:max(13px,env(safe-area-inset-left,0px));padding-right:max(13px,env(safe-area-inset-right,0px))}
-.keys.easy>button,.keys.easy>input{grid-column:auto}
-#pad.easy .n .mx{transform:translateY(2.5px)}#pad.easy button{grid-template:0 minmax(0,1fr)/minmax(0,1fr);padding:0}#pad.easy .cap{border-radius:20px;font-size:25px}
+/* the simple keypad: a low row of seven, then twenty large keys */
+.keys.easy{grid-template-columns:repeat(28,minmax(0,1fr));grid-template-rows:minmax(0,.55fr) repeat(5,minmax(0,1fr));gap:9px 0;padding-top:10px;padding-left:max(8.5px,env(safe-area-inset-left,0px));padding-right:max(8.5px,env(safe-area-inset-right,0px))}
+.keys.easy>button,.keys.easy>input{grid-column:span 7}.keys.easy>.z{grid-column:span 4}
+#pad.easy .n .mx{transform:translateY(2.5px)}#pad.easy button{grid-template:0 minmax(0,1fr)/minmax(0,1fr);padding:0 4.5px}#pad.easy .z{padding:0 3px}#pad.easy .z .cap{border-radius:15px}#pad.easy .cap{border-radius:20px;font-size:25px}
 body.easy{--padh:var(--easyh)}.modes .whole{grid-column:1/-1}
 /* on an iPhone each key has an invisible switch lying over it: a finger on a switch is the one thing there that gives a tick */
 #taps,.keys .dp{pointer-events:none}#taps{z-index:1}
@@ -206,7 +206,7 @@ body.easy{--padh:var(--easyh)}.modes .whole{grid-column:1/-1}
 :root{--strip:14px;--lift:-1px;--drop:0px;--lab:.85}#pad [data-k=frac] .a{margin-bottom:1px}[data-k=frac] .m,[data-k=int] .m{transform:scale(.8)}#lcd{margin-bottom:12px}
 #app{max-width:none;grid-template:minmax(0,1fr)/minmax(0,.9fr) minmax(0,1.1fr)}
 .keys{grid-area:1/2;height:100%;gap:0;padding-top:calc(var(--top) + 8px);padding-bottom:calc(max(var(--bot),4px) + 4px)}#panel{grid-area:1/2;height:100%;padding-top:var(--top)}
-.keys.easy{gap:6px;padding-top:calc(var(--top) + 8px)}
+.keys.easy{gap:5px 0;padding-top:calc(var(--top) + 8px)}
 }
 @media(max-height:700px) and (orientation:portrait){:root{--strip:16px;--lift:1px;--drop:1.3px;--lab:.85;--padh:438px}[data-k=frac] .m,[data-k=int] .m{transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){#lens{transition:none}#caret{animation:none}#pad .dn .cap{transform:none}}
@@ -7386,7 +7386,7 @@ function del() {
     remember(); const t = S.cur.row[i - 1], ds = typeof t === 'string' && t.startsWith('n:') && Format.easy(Engine.held(t) || rat(0));
     if (ds && ds.every(isDigit)) { row.splice(i - 1, 1, ...ds.slice(0, -1)); at(row, i + ds.length - 2); return; }      // an earlier answer loses its last digit, as typed ones do
     if (typeof t !== 'object' || emptyT(t) || (t.t === 'pow' && ['2', '3', '-,1'].includes(String(t.e)))) { row.splice(i - 1, 1); at(row, i - 1); }
-    else { const s = t[SLOTS[t.t].at(-1)]; at(s, s.length); }
+    else { const s = t[SLOTS[t.t].at(-1)]; at(s, s.length); if (S.easy && s.length) { S.undo.pop(); del(); } }
     return;
   }
   const h = home(row); if (!h) return;
@@ -7414,8 +7414,32 @@ function answerNow() {
 const spanAt = (row, i) => { let s = i, e = i; while (isDigit(row[s - 1])) s--; while (isDigit(row[e])) e++; return [s, e]; };
 const signAt = (row, i) => row[i] === '-' && (i === 0 || OPS4.has(row[i - 1]) || row[i - 1] === ',' || isOpen(row[i - 1]));
 const dropDot = () => { const { row, i } = S.cur; if (row[i - 1] === '.') { row.splice(i - 1, 1); at(row, i - 1); } };
+/* brackets still open before the cursor, in its own row */
+const openIn = (row, i) => { let d = 0; for (let j = 0; j < i; j++) if (isOpen(row[j])) d++; else if (row[j] === ')' && d) d--; return d; };
+/* a root or an exponent ends where the next operator comes, unless a bracket is open in it: √9 + 16 is 19, √(9 + 16) is 5 */
+function leaveSlot() {
+  for (let h; (h = home(S.cur.row)) && (h.t.t === 'sqrt' || h.t.t === 'pow'); at(h.row, h.i + 1)) { const { row, i } = S.cur; if (i < row.length || !operandBefore() || openIn(row, i)) return; }
+}
+/* 5 (, as people write it; a × already there is used */
+const times = () => { if (!operandBefore()) return; const { row, i } = S.cur; if (row[i] === '×') at(row, i + 1); else put('×'); };
+function easyOpen() { begin(false); times(); put('('); }
+function easyClose() {
+  if (S.res || (S.err && S.bad)) return;
+  let { row, i } = S.cur; for (let h; !openIn(row, i); row = h.row, i = h.i + 1) { h = home(row); if (!h || i < row.length || row.every(x => OPS4.has(x)) || !['sqrt', 'pow'].includes(h.t.t)) return; }
+  let j = i; while (j > 0 && OPS4.has(row[j - 1])) j--; if (isOpen(row[j - 1])) return;
+  remember(); S.err = ''; row.splice(j, i - j); at(row, j); dropDot(); put(')');
+}
+function easyRoot() { begin(false); times(); const t = { t: 'sqrt', x: [] }; put(t); at(t.x, 0); }
+/* the number with its sign is what gets raised: 5 ± x² is (−5)² */
+function easyPower(e) {
+  if (S.err && S.bad) return; if (!S.res && !operandBefore()) return;
+  begin(true); dropDot(); leaveSlot(); const { row, i } = S.cur, s = termStart(row, i);
+  if (signAt(row, s - 1)) { row.splice(i, 0, ')'); row.splice(s - 1, 0, '('); at(row, i + 2); }
+  power(e); S.undo.pop(); // one step back, not two
+}
 function easyOp(t) {
-  begin(true); dropDot();
+  if (t !== '-' && !S.res && home(S.cur.row) && S.cur.row.slice(0, S.cur.i).every(x => OPS4.has(x))) return; // nothing in the root yet
+  begin(true); dropDot(); leaveSlot();
   const { row, i } = S.cur; let j = i; while (j > 0 && OPS4.has(row[j - 1])) j--;
   row.splice(j, i - j); at(row, j);
   if (j > 0 && OPS4.has(row[j])) row.splice(j, 1);
@@ -7424,12 +7448,14 @@ function easyOp(t) {
 }
 function easyDigit(d) {
   begin(false); const { row, i } = S.cur, [s, e] = spanAt(row, i);
-  if (d === '.') { if (row.slice(s, e).includes('.')) return; if (s === e) { if (operandBefore()) put('×'); put('0'); } }
+  if (d === '.') { if (row.slice(s, e).includes('.')) return; if (s === i) { if (operandBefore()) put('×'); put('0'); } }
   else if (e - s === 1 && row[s] === '0') { row.splice(s, 1); at(row, s); }
   else if (s === i && operandBefore()) put('×');
-  put(d); const n = S.cur.row[S.cur.i]; if (typeof n === 'string' && n.startsWith('n:')) S.cur.row.splice(S.cur.i, 0, '×');
+  put(d); const n = S.cur.row[S.cur.i]; if (startsNew(n)) S.cur.row.splice(S.cur.i, 0, '×');
 }
-function easyPercent() { if (S.res ? !isReal(S.res) : !operandBefore()) return; begin(true); dropDot(); put('pc'); }
+/* what would be multiplied by a number right before it */
+const startsNew = n => n !== undefined && (typeof n === 'object' ? n.t !== 'pow' && n.t !== 'ee' : isOpen(n) || n.startsWith('n:'));
+function easyPercent() { if (S.res ? !isReal(S.res) : !operandBefore()) return; begin(true); dropDot(); leaveSlot(); if (operandBefore()) put('pc'); }
 function easySign() {
   if (S.err && S.bad) return; begin(true);
   const { row, i } = S.cur, e = spanAt(row, i)[1], s = termStart(row, e);
@@ -7438,14 +7464,28 @@ function easySign() {
 function easyEquals() {
   if (S.res) {
     if (S.again || S.multi) { equals(); return; } if (!isReal(S.res)) return;
-    const r = S.row; let k = r.length, n; while (k > 0 && (r[k - 1] === 'pc' || r[k - 1] === '%')) k--; n = k;
-    if (typeof r[k - 1] === 'string' && r[k - 1].startsWith('n:')) k--; else while (isDigit(r[k - 1])) k--;
-    if (k === n) return; if (signAt(r, k - 1)) k--;
+    const r = [...S.row, ...Array(openIn(S.row, S.row.length)).fill(')')]; let k = termStart(r, r.length); if (signAt(r, k - 1)) k--;
     if (k < 2 || !OPS4.has(r[k - 1])) return;
     const next = [...answerNow(), ...clone(r.slice(k - 1))]; remember(); S.row = next; at(next, next.length); fresh(); equals(); return;
   }
-  const r = S.row; let k = r.length; while (k > 0 && OPS4.has(r[k - 1])) k--;
-  if (k < r.length) { remember(); r.length = k; } at(r, k); dropDot(); if (r.length) equals(); else S.err = '';
+  const was = snap(), a = JSON.stringify(S.row); tidyEnd(S.row); spellOut(S.row);
+  if (JSON.stringify(S.row) !== a) { S.undo.push(was); S.redo = []; } at(S.row, S.row.length); if (S.row.length) equals(); else S.err = '';
+}
+/* what is left hanging at the end goes: an operator, a point, a bracket or a root with nothing in it */
+function tidyEnd(row) {
+  for (let t; (t = row.at(-1)) !== undefined; row.pop()) {
+    if (typeof t === 'object') { if (t.t !== 'sqrt' && t.t !== 'pow') return; const s = t[SLOTS[t.t][0]]; tidyEnd(s); if (s.length) return; }
+    else if (!OPS4.has(t) && t !== '.' && !isOpen(t)) return;
+  }
+}
+/* 6÷2(1+2) reads as 6÷2×(1+2) here, and says so */
+const easyToken = t => typeof t === 'object' ? (t.t === 'sqrt' || t.t === 'pow') && t[SLOTS[t.t][0]].every(easyToken) : isDigit(t) || OPS4.has(t) || t === '(' || t === ')' || t === 'pc' || t.startsWith('n:');
+function spellOut(row) {
+  if (!row.every(easyToken)) return;
+  for (let i = row.length - 1; i >= 0; i--) {
+    const t = row[i], p = row[i - 1]; if (typeof t === 'object') spellOut(t[SLOTS[t.t][0]]);
+    if (p !== undefined && !stops(p) && (startsNew(t) || (isDigit(t) && !isDigit(p)))) row.splice(i, 0, '×');
+  }
 }
 /* from one keypad to the other: what is on screen stays on screen */
 function setEasy(on, to) {
@@ -7721,19 +7761,20 @@ const DIGITS = [
 /* second and third functions that still mean something with whole numbers in a base */
 const INBASE = new Set(['clr', 'undo', 'f_mat', 'f_vec', 'f_stat', 'f_cplx', 'f_base']);
 const label = (l, size) => typeof l === 'string' ? (l[0] === '<' ? l : `<span>${l}</span>`) : Layout.draw(l, size, 1, 'sans').svg;
-/* large keys: digits, the four operations, percent and sign */
+/* a low row for brackets, root, powers and the cursor; under it large keys: digits, the four operations, percent and sign */
 const EASYPAD = [
+  ['open', X('('), 'วงเล็บเปิด', 'z'], ['close', X(')'), 'วงเล็บปิด', 'z'], ['sqrt', [{ t: 'sqrt', x: [box] }], 'รากที่สอง', 'z'], ['sq', [...V('x'), P(['2'])], 'ยกกำลังสอง', 'z'], ['pow', [...V('x'), P(V('y'))], 'ยกกำลัง', 'z'], ['left', arrow(TIP.left[0]), TIP.left[1], 'z'], ['right', arrow(TIP.right[0]), TIP.right[1], 'z'],
   ['ac', 'AC', 'ล้าง', 'r'], ['del', '<svg viewBox="0 0 30 24" width="34" height="27" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 4.5H25a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H10.2a2 2 0 0 1-1.5-.7L3 12l5.700-6.800a2 2 0 0 1 1.500-.7ZM14.500 9l6 6m0-6-6 6"/></svg>', 'ลบทีละตัว', 'r'], ['pc', X('%'), 'เปอร์เซ็นต์', 'o'], ['div', X('÷'), 'หาร', 'o'],
   ...['789×', '456-', '123+'].flatMap(r => [...r].map(c => /\d/.test(c) ? ['d' + c, [c], c, 'n'] : c === '×' ? ['mul', X('×'), 'คูณ', 'o'] : c === '-' ? ['sub', X('−'), 'ลบ', 'o'] : ['add', X('+'), 'บวก', 'o'])),
   ['pm', '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7.500h7M7.500 4v7M18 4.500 6.500 19.500M13.500 17h7"/></svg>', 'เปลี่ยนเครื่องหมายบวกลบ', 'n'], ['d0', ['0'], '0', 'n'], ['dot', ['.'], 'จุดทศนิยม', 'n'], ['eq', X('='), 'เท่ากับ', 'q'],
 ];
-const EASY = { pc: easyPercent, pm: easySign, eq: easyEquals, dot: () => easyDigit('.'), add: () => easyOp('+'), sub: () => easyOp('-'), mul: () => easyOp('×'), div: () => easyOp('÷') };
+const EASY = { open: easyOpen, close: easyClose, sqrt: easyRoot, sq: () => easyPower(['2']), pow: () => easyPower([]), pc: easyPercent, pm: easySign, eq: easyEquals, dot: () => easyDigit('.'), add: () => easyOp('+'), sub: () => easyOp('-'), mul: () => easyOp('×'), div: () => easyOp('÷') };
 for (const d of '0123456789') EASY['d' + d] = () => easyDigit(d);
 let padHtml = '';
 function buildPad() {
   const swapped = $('pad').classList.toggle('easy', S.easy) !== $('taps').classList.contains('easy'); $('taps').classList.toggle('easy', S.easy); Layout.group(S.easy);
   if (S.easy) {
-    const html = EASYPAD.map(([id, l, name, c]) => `<button type="button" data-k="${id}" data-n="${name}" class="${c}" aria-label="${name}"><span class="cap"><span class="m">${label(l, 34)}</span></span></button>`).join('');
+    const html = EASYPAD.map(([id, l, name, c]) => `<button type="button" data-k="${id}" data-n="${name}" class="${c}" aria-label="${name}"><span class="cap"><span class="m">${label(l, c === 'z' ? 19 : 34)}</span></span></button>`).join('');
     if (html !== padHtml) $('pad').innerHTML = padHtml = html; if (swapped) layTaps(); return;
   }
   const base = S.mode === 'base', key = ([id, l, name, c, sh, al]) => {
@@ -7775,7 +7816,7 @@ let taps = [];
 function layTaps() {
   if (navigator.vibrate || !navigator.maxTouchPoints || !('switch' in HTMLInputElement.prototype)) return;
   const sw = c => `<input type="checkbox" switch tabindex="-1" autocomplete="off" class="${c}">`;
-  $('taps').innerHTML = (S.easy ? '' : `<div class="dp">${sw('').repeat(4)}</div>`) + padKeys().slice(S.easy ? 0 : 4).map(b => sw(b.className.match(/\b[noqr]\b/)?.[0] || '')).join('');
+  $('taps').innerHTML = (S.easy ? '' : `<div class="dp">${sw('').repeat(4)}</div>`) + padKeys().slice(S.easy ? 0 : 4).map(b => sw(b.className.match(/\b[noqrz]\b/)?.[0] || '')).join('');
   taps = [...$('taps').querySelectorAll('input')]; $('taps').hidden = false;
 }
 $('taps').addEventListener('focusin', e => e.target.blur());      // nothing here for a keyboard or a screen reader to stop at
