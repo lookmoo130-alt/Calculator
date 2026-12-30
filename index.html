@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>Calculator</title>
-<meta name="description" content="Scientific and simple calculator">
+<meta name="description" content="Scientific, simple, medical and pediatric calculator">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="touch-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Calculator">
-<!-- BUILD 2026-12-30-1605 -->
-<meta name="build" content="2026-12-30-1605">
+<!-- BUILD 2026-12-30-1739 -->
+<meta name="build" content="2026-12-30-1739">
 <script>
 /* the chosen look, before anything is drawn, so the other one never flashes */
 try { const l = localStorage.getItem('sci-calc-look'); if (l === 'dark' || l === 'auto') document.documentElement.dataset.look = l; } catch {}
@@ -195,13 +195,43 @@ body.easy{--padh:var(--easyh)}
 .set{padding:10px 0;border-bottom:1px solid var(--line)}.set p{margin:0 0 6px;font-size:15px;font-weight:600}.set div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .none{color:var(--dim);padding:24px 0}
 .tile small:empty{display:none}.tile:disabled{opacity:.4}
-.tiles.two,.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.modes{display:grid;gap:9px;margin-top:4px}.modes .tile{min-height:62px}.modes b{font-size:16px;font-weight:700}
+.tiles.two,.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.modes{display:grid;gap:9px;margin-top:4px}.modes .tile{min-height:55px}.modes b{font-size:16px;font-weight:700}
 .tile[aria-pressed=true]{background:var(--eq);color:var(--eqt)}.tile[aria-pressed=true] small{color:inherit}.tile[aria-pressed=true] .kc{fill:currentColor}
 #panel .kc{fill:var(--alt)}
 #upd{position:absolute;z-index:6;left:50%;top:calc(var(--top) + 56px);transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;color:var(--eqt);background:var(--eq);border-radius:22px;box-shadow:0 3px 14px rgba(0,0,0,.35)}#upd button{min-height:44px;padding:0 4px 0 18px;font-size:15px;font-weight:650}#upd #updX{min-width:44px;padding:0 6px 0 0}
 #toast{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--field);font-size:14px;font-weight:600;padding:5px 12px;border-radius:9px;pointer-events:none}
 
+/* medical and pediatric: a page of boxes with a number pad under it */
+body.med{--padh:calc(clamp(212px,33vh,290px) + max(var(--bot),10px))}
+#med{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));scrollbar-width:none}#med::-webkit-scrollbar{display:none}
+.mhome #med{padding-bottom:calc(max(var(--bot),10px) + 12px)}.mhome #screen{grid-row:1/-1}
+#med h3,.mq{font-size:14px;font-weight:600;color:var(--dim);margin:14px 2px 4px}.mq{font-weight:500;font-size:13px;margin:18px 2px 4px}
+.ml{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:baseline;width:100%;min-height:58px;padding:9px 14px;margin:0 0 7px;text-align:left;border-radius:14px;background:var(--tile);box-shadow:var(--press)}.ml b{font-size:17px;font-weight:650}.ml span{font-size:14px;text-align:right;color:var(--dim)}.ml small{grid-column:1/3;font-size:14px;color:var(--dim)}.ml:active{opacity:.6}.ml[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--eq)}
+#medh{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 max(14px,env(safe-area-inset-right,0px)) 2px max(16px,env(safe-area-inset-left,0px))}#medh button{width:40px;height:44px;margin-left:-12px;display:grid;place-items:center}#medh svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}#medh h2{font-size:19px;font-weight:700;margin:0;white-space:nowrap}#medh span{font-size:14px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.med #panel{height:min(66vh,470px)}.turn .face{order:-1}
+.mh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px}.mh .mt{display:grid;grid-template:auto auto/minmax(0,1fr);gap:0;padding:5px 2px 3px 12px!important}.mh .mn{font-size:13px;white-space:nowrap}.mh .mn i{font-size:12px;margin-left:5px}.mh .mv{justify-self:start;margin-left:-3px;min-height:28px;min-width:20px}.mh .mu{min-width:0;padding:0 12px 6px 0!important;align-self:end}.mh .me{padding-left:4px;font-size:13px}
+.mf{display:flex;align-items:stretch;min-height:46px;margin-bottom:6px;border-radius:12px;background:var(--tile);box-shadow:0 1px 1px light-dark(rgba(10,24,30,.12),rgba(0,0,0,.3));overflow:hidden}.mf.on{box-shadow:inset 0 0 0 2px var(--eq)}
+.mt{flex:1;display:flex;align-items:center;gap:8px;padding:0 4px 0 14px!important;text-align:left}.mn{flex:1;font-size:15px;font-weight:550;line-height:1.25}.mn i{font-style:normal;font-weight:450;font-size:12.5px;color:var(--dim);margin-left:7px;white-space:nowrap}.mf>.mn{align-self:center;padding-left:14px}
+.mv{font:500 22px/1 var(--ui);font-variant-numeric:tabular-nums;padding:4px 3px;border-radius:6px;min-height:30px;display:flex;align-items:center}.mv.sel{background:light-dark(#bfe3e3,#1d5a62)}.mv i{width:2.5px;height:24px;margin-left:2px;border-radius:2px;background:var(--eq);animation:blink 1.1s steps(1) infinite}
+.mu{flex:none;min-width:80px;display:flex;align-items:center;gap:3px;padding:0 12px 0 5px!important;font-size:14px;color:var(--dim);white-space:nowrap}button.mu{color:light-dark(#0b6573,#7fdcc9);font-weight:600}.mu svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mp{display:flex;gap:6px;padding:4px 6px}.mp button{min-width:78px;min-height:38px;border-radius:9px;font-size:15px;font-weight:600;background:light-dark(#e3e4e8,#33363b)}.mp button[aria-pressed=true]{background:var(--eq);color:var(--eqt)}
+.mf input{margin:0 8px 0 auto;border:0;background:none;color:inherit;font:500 17px var(--ui);min-height:44px;text-align:right;-webkit-appearance:none;appearance:none}
+.me{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:-2px 2px 7px;padding:0 0 0 12px;font-size:14px;font-weight:600;color:var(--err)}.me button{min-height:36px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:650;color:var(--text);background:var(--tile);box-shadow:var(--press)}
+.mr{margin:8px 0 0;padding:3px 14px;border-radius:14px;color:var(--ink);background:var(--field);border:1px solid light-dark(#9fb3af,#0a2b33);box-shadow:0 -6px 12px -4px light-dark(rgba(213,213,217,.9),rgba(43,44,49,.9))}.mr.st{position:sticky;bottom:0;z-index:1}
+.mo{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;width:100%;min-height:44px;padding:4px 0!important;text-align:left}.mo+.mo{border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}.mo>span{font-size:15px;font-weight:600;line-height:1.25}.mo>span small{display:block;font-size:13px;font-weight:500;opacity:.85}
+.mo b{font:500 27px/1.15 var(--math);font-variant-numeric:lining-nums}.mo b small{font:500 13.5px var(--ui);margin-left:5px}.mo em{grid-column:1/3;font-style:normal;font-size:14px;font-weight:600;padding-bottom:3px}div.mo em{grid-column:2;text-align:right;font-weight:500;padding:0}
+.mr p{margin:0;padding:6px 0;font-size:14px;font-weight:600;color:var(--err);border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.mw{font-size:14.5px;padding:0 2px}.mw .mx1{font-family:var(--math);font-size:16.5px;line-height:1.5;margin:0;overflow-wrap:anywhere}.mw sup{font-size:.68em;line-height:0}.mw ul{margin:0;padding-left:18px}.mw li{margin:2px 0}.mw a{display:flex;align-items:center;min-height:40px;color:light-dark(#0b5f6d,#7fdcc9);text-decoration:none;border-bottom:1px solid var(--line)}
+.keys.med{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:7px 0;padding-top:8px;padding-bottom:max(var(--bot),10px)}.keys.med>button,.keys.med>input{grid-column:span 1}.keys.med>.q{grid-column:span 2}
+#pad.med button{grid-template:0 minmax(0,1fr)/minmax(0,1fr);padding:0 4px}#pad.med .cap{border-radius:15px;font-size:20px}#pad.med .q .cap{font-size:19px;font-weight:650}#pad.med .n .mx{transform:translateY(2px)}
+/* the four calculators, under the finger */
+#bar #easy{touch-action:none;-webkit-touch-callout:none}
+#faces{position:absolute;z-index:8;width:min(292px,calc(100% - 16px));padding:6px;border-radius:20px;background:light-dark(#fbfbfd,#3a3c42);box-shadow:0 12px 36px rgba(0,16,22,.36),0 0 0 .5px rgba(0,30,40,.25)}
+#faces button{display:grid;grid-template-columns:32px auto minmax(0,1fr);align-items:center;gap:8px;width:100%;height:54px;padding:0 12px;border-radius:14px;text-align:left}#faces svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#faces b{font-size:17px;font-weight:650}#faces small{font-size:13.5px;color:var(--dim);text-align:right}
+#faces [aria-checked=true]{box-shadow:inset 0 0 0 2px var(--eq)}#faces .hot{background:var(--eq);color:var(--eqt)}#faces .hot small{color:inherit}
+
 @media(min-width:860px) and (min-height:501px){
+.mhome #screen{grid-row:1/3}body.med #panel{height:auto}#screen #med{padding-left:4px;padding-right:4px}
 #app{max-width:none;grid-template:minmax(0,1fr) auto/minmax(420px,1.15fr) minmax(320px,.85fr)}
 #panel{display:flex!important;grid-area:1/2/3/3;height:auto;border-left:1px solid var(--line);padding-top:var(--top)}#panel.base #pclose{visibility:hidden}
 #screen,.keys{padding-left:max(9px,calc((100% - 620px)/2));padding-right:max(9px,calc((100% - 620px)/2))}
@@ -214,6 +244,7 @@ body.easy{--padh:var(--easyh)}
 .keys{grid-area:1/2;height:100%;gap:0;padding-top:calc(var(--top) + 8px);padding-bottom:calc(max(var(--bot),4px) + 4px)}#panel{grid-area:1/2;height:100%;padding-top:var(--top)}
 .keys.easy{gap:5px 0;padding-top:calc(var(--top) + 8px)}
 }
+@media(max-height:500px) and (orientation:landscape){body.med{--padh:100%}body.med #panel{height:100%}.keys.med{gap:6px 0;padding-top:calc(var(--top) + 8px)}.mhome #screen{grid-column:1/3}#faces button{height:46px}}
 @media(max-height:500px) and (orientation:landscape) and (max-width:700px){#app{grid-template-columns:1fr 1fr}}
 @media(max-height:700px) and (orientation:portrait){:root{--strip:16px;--lift:1px;--drop:1.3px;--lab:.85;--padh:438px}[data-k=frac] .m,[data-k=int] .m{transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){#lens{transition:none}#caret{animation:none}#pad .dn .cap{transform:none}}
@@ -245,11 +276,14 @@ body.easy{--padh:var(--easyh)}
     <button id="result" type="button" aria-label="คัดลอกคำตอบ"><span id="side" hidden></span><span id="out" aria-live="polite"></span></button>
     <button id="forms" type="button" aria-label="ดูคำตอบในรูปอื่น" hidden><svg viewBox="0 0 24 24"><path d="M5.500 12h.01M12 12h.01M18.500 12h.01"/></svg></button>
     </div>
+    <header id="medh" hidden></header>
+    <div id="med" hidden></div>
     <div id="loupe" hidden aria-hidden="true"><div id="lens"></div></div>
   </section>
   <section id="pad" class="keys" aria-label="แป้นพิมพ์"></section>
   <div id="taps" class="keys" aria-hidden="true" hidden></div>
   <div id="upd" hidden><button id="updGo" type="button">มีรุ่นใหม่ · แตะเพื่อโหลด</button><button id="updX" type="button" aria-label="ไว้ทีหลัง">✕</button></div>
+  <div id="faces" role="menu" aria-label="เลือกเครื่องคิดเลข" hidden></div>
   <section id="panel" hidden>
     <header><h2 id="ptitle"></h2><button id="pclose" type="button" aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
     <div id="pbody"></div>
@@ -6506,6 +6540,260 @@ function ratio(type, a, b, c) {
 return { DISTS, distribution, ratio, linear, polynomial, solve, equation, names, split, stats, REGS, baseEval, baseText, rebase, digitsRow, digitOf, BASES, PRE, CONVS, CONV_GROUPS, table };
 })();
 if (typeof module !== 'undefined') module.exports = Modes;
+/* Formulas for clinicians. Nothing here touches the page: run(id, inputs) gives rows, notes and the working, or says why not.
+   Every constant is written down with its source in medical/sources-*.md; US sources come first.
+   Bounds: lo and hi refuse (outside the population of the formula), ask is the range beyond which the number is questioned; the
+   ask ranges are ours, not from a source. */
+const Medical = (() => {
+  const D = Decimal.clone({ precision: 40, rounding: 4, toExpNeg: -30, toExpPos: 30 }), d = x => new D(x);
+  /* unit: name, and value in the first unit = x × mul ÷ div */
+  const Q = {
+    yr: [['ปี']], age: [['ปี'], ['เดือน', 1, 12]], wk: [['สัปดาห์']], day: [['วัน']], n: [['ครั้ง/วัน']],
+    scr: [['mg/dL'], ['µmol/L', 1, 88.4]], ucr: [['mg/dL'], ['µmol/L', 1, 88.4], ['mmol/L', 1000, 88.4]],
+    kg: [['kg'], ['lb', '0.45359237', 1]], kgOnly: [['kg']], cm: [['cm'], ['in', '2.54', 1]],
+    meq: [['mEq/L']], glu: [['mg/dL'], ['mmol/L', 18, 1]], bun: [['mg/dL'], ['mmol/L', '2.8', 1, 'Urea']], alb: [['g/dL'], ['g/L', 1, 10]],
+    eth: [['mg/dL']], osm: [['mOsm/kg']], mmhg: [['mmHg']], ms: [['ms']], hr: [['bpm'], ['ms', 0, 60000, 'RR']],
+    mg: [['mg']], ml: [['mL']], mgkg: [['mg/kg']],
+  };
+  const toBase = (x, [, mul = 1, div = 1]) => mul === 0 ? d(div).div(x) : d(x).times(mul).div(div);
+  const fromBase = (x, [, mul = 1, div = 1]) => mul === 0 ? d(div).div(x) : d(x).times(div).div(mul);
+  /* a number typed in one unit, shown in another: enough digits to see, none that pretend */
+  const convert = (t, q, a, b) => { if (a === b || !/\d/.test(t) || d(t).isZero()) return t; return plain(fromBase(toBase(t, Q[q][a]), Q[q][b]).toSignificantDigits(5)); };
+  const plain = x => d(x).toFixed();
+  const comma = s => s.replace(/^(-?)(\d+)/, (_, m, n) => (m ? '−' : '') + n.replace(/\B(?=(\d{3})+$)/g, ','));
+  const fix = (x, n) => comma(d(x).toFixed(n));                       // always n decimals
+  const trim = (x, n) => comma(plain(d(x).toDecimalPlaces(n)));       // no zeros at the end
+  const sig = (x, n = 5) => comma(plain(d(x).toSignificantDigits(n)));
+  /* rounding must not carry a number over a limit that it is judged by */
+  const near = (x, cuts, n) => { for (; n < 5; n++) if (cuts.every(c => d(x).toDecimalPlaces(n).cmp(c) === d(x).cmp(c))) break; return fix(x, n); };
+  const N = (k, l, q, o = {}) => ({ k, l, q, ...o });
+  const SEX = { k: 'sex', l: 'เพศ', pick: [['f', 'หญิง'], ['m', 'ชาย']] };
+  const pm = x => (d(x).isNeg() ? '− ' : '+ ') + sig(d(x).abs());
+
+  const S = {
+    nkf: ['NKF: CKD-EPI creatinine 2021', 'https://www.kidney.org/ckd-epi-creatinine-equation-2021-0'], inker: ['Inker 2021, N Engl J Med', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8822996'],
+    niddkA: ['NIDDK: eGFR equations for adults', 'https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults'],
+    niddkC: ['NIDDK: eGFR equations for children', 'https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/children-adolescents-young-adults'],
+    cg: ['Cockcroft & Gault 1976, Nephron', 'https://karger.com/nef/article/16/1/31/205611/Prediction-of-Creatinine-Clearance-from-Serum'], winter: ['Winter 2012, Pharmacotherapy', 'https://pubmed.ncbi.nlm.nih.gov/22576791/'],
+    fdaR: ['FDA 2024: renal impairment guidance', 'https://www.fda.gov/media/78573/download'], pai: ['Pai 2000: ที่มาของสูตร Devine', 'https://pubmed.ncbi.nlm.nih.gov/10981254/'], adj: ['Adjusted weight, World J Crit Care Med 2015', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4411565/table/T3'],
+    espinel: ['Espinel 1976, JAMA', 'https://jamanetwork.com/journals/jama/article-abstract/347299'], merckF: ['Merck: FENa calculator', 'https://www.merckmanuals.com/medical-calculators/FractExcSodium.htm'],
+    aha: ['AHA/ACCF/HRS 2009: QT interval', 'https://hrsonline.org/documents/interpretation-electrocardiogram-part-iv-st-segment-t-and-u-waves-and-qt-intervalpdf/download'], e14: ['FDA E14/S7B Q&A 2026', 'https://www.fda.gov/media/161198/download'], fram: ['Sagie 1992 (Framingham), Am J Cardiol', 'https://www.sciencedirect.com/science/article/abs/pii/000291499290562D'], hod: ['Hodges constant, J Am Heart Assoc correction', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6201387/'],
+    map: ['AHA: 2017 ACC/AHA blood pressure slides', 'https://professional.heart.org/en/science-news/-/media/597477e610c64866bdde138e1729066d.ashx'],
+    ada9: ['ADA 2009: hyperglycemic crises', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2699725/'], merckA: ['Merck Manual: albumin-corrected gap', 'https://www.merckmanuals.com/medical-calculators/AnionGapHypoAlb.htm'], ccjm: ['Cleveland Clinic J Med 2023', 'https://www.ccjm.org/content/ccjom/90/10/619.full.pdf'], dinh: ['Chawla 2008, BMC Emerg Med', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2644323'],
+    merckW: ['Merck Manual: acid-base disorders', 'https://www.merckmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/acid-base-disorders'], asn: ['ASN Quiz 2014', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4348691'],
+    aafp: ['AAFP 2015: sodium disorders', 'https://www.aafp.org/afp/2015/0301/p299'], hill: ['AAFP: สรุป Hillier 1999', 'https://www.aafp.org/pubs/afp/issues/1999/1015/p1821.html'],
+    atsdr: ['CDC/ATSDR: osmolal gap', 'https://archive.cdc.gov/www_atsdr_cdc_gov/csem/ethylene-propylene-glycol/laboratory_tests.html'], eth: ['Ethanol divisors, PMC6960184', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6960184'],
+    cdcB: ['CDC: adult BMI categories', 'https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html'], cdcF: ['CDC: BMI', 'https://www.cdc.gov/bmi/faq/index.html'],
+    valc: ['FDA label (Valcyte): Mosteller', 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/022257Orig1s010,021304Orig1s015Lbl.pdf'], most: ['BSA formulae compared, PMC4250987', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4250987'], hay: ['Haycock 1978, J Pediatr', 'https://pubmed.ncbi.nlm.nih.gov/650346/'], asco: ['ASCO 2012', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3396831'], cog: ['COG: infant dosing tables', 'https://utsouthwestern.elsevierpure.com/en/publications/dosing-anticancer-drugs-in-infants-current-approach-and-recommend'],
+    schw: ['Schwartz 2009, J Am Soc Nephrol', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2653687'], u25: ['Pierce 2021 (CKiD U25), Kidney Int', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9083470'],
+    fdaG: ['FDA 2022: definitions of age', 'https://www.fda.gov/media/162725/download'], aapP: ['AAP HealthyChildren: preemie milestones', 'https://www.healthychildren.org/english/ages-stages/baby/preemie/pages/Preemie-Milestones.aspx'], cdcV: ['CDC: preterm infants and vaccines', 'https://www.cdc.gov/vaccines/hcp/imz-best-practices/special-situations.html'],
+    ismp: ['ISMP 2019: electronic orders', 'https://www.ismp.org/system/files/resources/2019-03/Electronic-Guidelines-2019.pdf'], ppa: ['Pediatric Pharmacy Association 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11472402'], ppaR: ['PPA 2023: rounding', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10547047/'],
+  };
+
+  const bsaM = v => D.sqrt(v.ht.times(v.wt).div(3600)), wtR = { ask: [30, 250] }, htR = { ask: [120, 220] };
+  const C = {
+    egfr: {
+      n: 'eGFR', s: 'CKD-EPI 2021', th: 'การทำงานของไต ผู้ใหญ่', f: [N('age', 'อายุ', 'yr', { lo: 18, low: 'ใช้กับอายุ 18 ปีขึ้นไป', ask: [18, 100] }), SEX, N('scr', 'Creatinine', 'scr', { ask: [0.3, 15] })],
+      say: 'eGFR = 142 × min(Scr/κ, 1)<sup>α</sup> × max(Scr/κ, 1)<sup>−1.200</sup> × 0.9938<sup>อายุ</sup> (× 1.012 หญิง)<br>κ 0.7 หญิง, 0.9 ชาย · α −0.241 หญิง, −0.302 ชาย',
+      run(v) {
+        const f = v.sex === 'f', k = d(f ? 0.7 : 0.9), a = f ? '-0.241' : '-0.302', q = v.scr.div(k);
+        const x = d(142).times(D.min(q, 1).pow(a)).times(D.max(q, 1).pow('-1.2')).times(d('0.9938').pow(v.age)).times(f ? '1.012' : 1);
+        return { rows: [{ l: 'eGFR', x, v: fix(x, 0), u: 'mL/min/1.73 m²' }], work: `142 × min(${sig(v.scr)}/${k}, 1)<sup>${a.replace('-', '−')}</sup> × max(${sig(v.scr)}/${k}, 1)<sup>−1.200</sup> × 0.9938<sup>${sig(v.age)}</sup>${f ? ' × 1.012' : ''} = ${fix(x, 1)}`,
+          notes: v.age.lte(25) ? ['อายุ 18–25: NIDDK ว่า CKiD U25 เหมาะกว่า ดูในหน้า Pediatric'] : [] };
+      },
+      lim: ['creatinine ต้องคงที่ ใช้ไม่ได้ใน AKI', 'ยังไม่ผ่านการตรวจสอบในหญิงตั้งครรภ์', 'คลาดเคลื่อนเมื่อมวลกล้ามเนื้อมากหรือน้อยผิดปกติ', 'ปรับขนาดยา: FDA ให้แปลงเป็น mL/min โดยคูณ BSA/1.73'], src: ['nkf', 'inker', 'niddkA', 'niddkC'],
+    },
+    crcl: {
+      n: 'CrCl', s: 'Cockcroft-Gault', th: 'Creatinine clearance', f: [N('age', 'อายุ', 'yr', { lo: 18, low: 'ใช้กับอายุ 18 ปีขึ้นไป', ask: [18, 100] }), SEX, N('wt', 'น้ำหนักจริง', 'kg', wtR), N('ht', 'ส่วนสูง', 'cm', { ...htR, opt: 1 }), N('scr', 'Creatinine', 'scr', { ask: [0.3, 15] })],
+      say: 'CrCl = (140 − อายุ) × น้ำหนัก ÷ (72 × Scr) (× 0.85 หญิง)<br>Ideal (Devine) = 50 ชาย, 45.5 หญิง + 2.3 × (นิ้ว − 60)<br>Adjusted = Ideal + 0.4 × (จริง − Ideal)',
+      check: v => v.age.gte(140) ? { age: 'อายุต้องน้อยกว่า 140 ปี' } : null,
+      run(v) {
+        const f = v.sex === 'f', c = w => d(140).minus(v.age).times(w).div(v.scr.times(72)).times(f ? '0.85' : 1), rows = [], notes = [], row = (l, w) => { const x = c(w); rows.push({ l, s: `${sig(w, 4)} kg`, x, v: fix(x, 0), u: 'mL/min' }); };
+        row('น้ำหนักจริง', v.wt);
+        if (!v.ht) rows.push({ l: 'Ideal, Adjusted', off: 'ใส่ส่วนสูงเพื่อเทียบ' });
+        else {
+          const inch = v.ht.div('2.54'), ibw = d(f ? '45.5' : 50).plus(inch.minus(60).times('2.3'));
+          if (inch.lt(60)) rows.push({ l: 'Ideal, Adjusted', off: 'ใช้ได้เมื่อสูงตั้งแต่ 152.4 cm (60 in)' });
+          else if (v.wt.lt(ibw)) rows.push({ l: 'Ideal, Adjusted', off: `ใช้น้ำหนักจริง เพราะน้อยกว่า Ideal (${sig(ibw, 3)} kg)` });
+          else { row('Ideal', ibw); row('Adjusted', ibw.plus(v.wt.minus(ibw).times('0.4'))); }
+        }
+        return { rows, notes, work: rows.filter(r => r.x).map(r => `(140 − ${sig(v.age)}) × ${r.s.replace(' kg', '')} ÷ (72 × ${sig(v.scr)})${f ? ' × 0.85' : ''} = ${fix(r.x, 1)}`).join('<br>') };
+      },
+      lim: ['ใช้น้ำหนักแบบที่ฉลากยาแต่ละตัวกำหนด', 'Winter 2012: ผอมใช้น้ำหนักจริง ปกติใช้ Ideal น้ำหนักเกินใช้ Adjusted', 'creatinine ต้องคงที่ ใช้ไม่ได้ใน AKI', 'สูตรทำก่อนมี creatinine มาตรฐาน IDMS'], src: ['cg', 'winter', 'fdaR', 'pai', 'adj'],
+    },
+    fena: {
+      n: 'FENa', s: 'Fractional excretion of sodium', th: 'แยกสาเหตุ AKI', f: [N('una', 'Urine Na', 'meq', { ask: [1, 300] }), N('pna', 'Serum Na', 'meq', { ask: [100, 180] }), N('ucr', 'Urine creatinine', 'ucr', { ask: [20, 500] }), N('pcr', 'Serum creatinine', 'scr', { ask: [0.3, 15] })],
+      say: 'FENa = (Urine Na × Serum Cr) ÷ (Serum Na × Urine Cr) × 100',
+      run(v) {
+        const x = v.una.times(v.pcr).div(v.pna.times(v.ucr)).times(100);
+        return { rows: [{ l: 'FENa', x, v: near(x, [1, 2], 2), u: '%', t: x.lt(1) ? 'น้อยกว่า 1%: เข้ากับ prerenal' : x.lte(2) ? '1–2%: เป็นได้ทั้งสองแบบ' : 'มากกว่า 2%: มักเป็น ATN' }], work: `(${sig(v.una)} × ${sig(v.pcr)}) ÷ (${sig(v.pna)} × ${sig(v.ucr)}) × 100 = ${sig(x, 4)}`, notes: [] };
+      },
+      lim: ['ศึกษาใน AKI ที่ปัสสาวะน้อย', 'ใช้ยาขับปัสสาวะ: ค่าสูงไม่ตัด prerenal ออก', 'เชื่อได้น้อยลงใน CKD', 'ค่าต่ำพบได้ใน contrast, rhabdomyolysis, GN, hepatorenal', 'เกณฑ์ตามเครื่องคำนวณของ Merck แหล่งอื่นใช้เกิน 1% หรือ 3%'], src: ['espinel', 'merckF'],
+    },
+    qtc: {
+      n: 'QTc', s: '4 สูตร', th: 'QT ปรับตามอัตราการเต้น', f: [N('qt', 'QT', 'ms', { ask: [200, 700] }), N('hr', 'Heart rate', 'hr', { ask: [30, 220] })],
+      say: 'Fridericia = QT ÷ RR<sup>1/3</sup><br>Framingham = QT + 154 × (1 − RR)<br>Hodges = QT + 1.75 × (HR − 60)<br>Bazett = QT ÷ RR<sup>1/2</sup><br>QT เป็น ms, RR = 60 ÷ HR เป็นวินาที',
+      run(v) {
+        const rr = d(60).div(v.hr), L = [['Fridericia', v.qt.div(D.cbrt(rr)), `${sig(v.qt)} ÷ ${sig(rr, 4)}<sup>1/3</sup>`], ['Framingham', v.qt.plus(d(154).times(d(1).minus(rr))), `${sig(v.qt)} + 154 × (1 − ${sig(rr, 4)})`], ['Hodges', v.qt.plus(v.hr.minus(60).times('1.75')), `${sig(v.qt)} + 1.75 × (${sig(v.hr, 4)} − 60)`], ['Bazett', v.qt.div(D.sqrt(rr)), `${sig(v.qt)} ÷ ${sig(rr, 4)}<sup>1/2</sup>`]];
+        return { rows: L.map(([l, x]) => ({ l, x, v: near(x, [390, 450, 460, 500], 0), u: 'ms' })), work: L.map(([l, x, w]) => `${l}: ${w} = ${fix(x, 1)}`).join('<br>'), notes: v.hr.lt(60) ? ['HR ต่ำกว่า 60: Bazett ต่ำเกินจริง'] : v.hr.gt(100) ? ['HR เกิน 100: Bazett สูงเกินจริง'] : [] };
+      },
+      lim: ['ยาว: หญิง ≥ 460, ชาย ≥ 450 ms · สั้น: ≤ 390 ms (AHA 2009)', 'AHA แนะนำสูตรเส้นตรง เช่น Framingham · FDA: Fridericia เหมาะในกรณีส่วนใหญ่', 'ไม่ควรปรับเมื่อ RR ไม่สม่ำเสมอ เช่น AF', 'ยังไม่ได้ปรับเมื่อ QRS กว้าง'], src: ['aha', 'e14', 'fram', 'hod'],
+    },
+    map: {
+      n: 'MAP', s: 'Mean arterial pressure', th: 'ความดันเฉลี่ย', f: [N('sbp', 'Systolic', 'mmhg', { ask: [50, 260] }), N('dbp', 'Diastolic', 'mmhg', { ask: [20, 160] })],
+      say: 'MAP = DBP + (SBP − DBP) ÷ 3', check: v => v.sbp.lte(v.dbp) ? { dbp: 'Diastolic ต้องน้อยกว่า Systolic' } : null,
+      run(v) { const x = v.dbp.plus(v.sbp.minus(v.dbp).div(3)); return { rows: [{ l: 'MAP', x, v: fix(x, 0), u: 'mmHg' }], work: `${sig(v.dbp)} + (${sig(v.sbp)} − ${sig(v.dbp)}) ÷ 3 = ${fix(x, 1)}`, notes: [] }; },
+      lim: ['เป็นค่าประมาณเมื่อหัวใจเต้นอัตราปกติ', 'ถ้ามี arterial line ให้ใช้ค่าจากเส้น'], src: ['map'],
+    },
+    ag: {
+      n: 'Anion gap', s: 'พร้อมปรับ albumin', th: 'ไม่รวม K', f: [N('na', 'Na', 'meq', { ask: [100, 180] }), N('cl', 'Cl', 'meq', { ask: [60, 140] }), N('hco3', 'HCO₃⁻', 'meq', { ask: [2, 45] }), N('alb', 'Albumin', 'alb', { ask: [1, 6], opt: 1 })],
+      say: 'AG = Na − (Cl + HCO₃⁻)<br>ปรับแล้ว = AG + 2.5 × (albumin ปกติ − albumin)',
+      run(v) {
+        const x = v.na.minus(v.cl.plus(v.hco3)), r = [{ l: 'Anion gap', x, v: trim(x, 1), u: 'mEq/L' }], w = [`${sig(v.na)} − (${sig(v.cl)} + ${sig(v.hco3)}) = ${trim(x, 1)}`];
+        if (v.alb) for (const n of ['4.0', '4.4']) { const y = x.plus(d(n).minus(v.alb).times('2.5')); r.push({ l: 'ปรับ albumin', s: `ปกติ ${n} g/dL`, x: y, v: trim(y, 1), u: 'mEq/L' }); w.push(`${trim(x, 1)} + 2.5 × (${n} − ${sig(v.alb)}) = ${trim(y, 2)}`); }
+        else r.push({ l: 'ปรับ albumin', off: 'ใส่ albumin เพื่อปรับ' });
+        return { rows: r, work: w.join('<br>'), notes: x.isNeg() ? ['ค่าติดลบ ตรวจตัวเลขที่ใส่อีกครั้ง'] : [] };
+      },
+      lim: ['เทียบกับช่วงปกติของแล็บคุณ แบบไม่รวม K', 'albumin ปกติ: ตำราสหรัฐฯ มักใช้ 4.0 งานวิจัยมักใช้ 4.4', 'ใช้ค่าจากเลือดหลอดเดียวกัน'], src: ['ada9', 'merckA', 'ccjm', 'dinh'],
+    },
+    wint: {
+      n: "Winter's", s: 'Expected PaCO₂', th: 'การชดเชยใน metabolic acidosis', f: [N('hco3', 'HCO₃⁻', 'meq', { ask: [2, 45] }), N('co2', 'PaCO₂ ที่วัดได้', 'mmhg', { ask: [8, 120], opt: 1 })],
+      say: 'Expected PaCO₂ = 1.5 × HCO₃⁻ + 8 ± 2',
+      run(v) {
+        const x = v.hco3.times('1.5').plus(8), a = x.minus(2), b = x.plus(2), low = v.hco3.lte(22), t = !v.co2 || !low ? '' : v.co2.gt(b) ? `วัดได้ ${sig(v.co2)} สูงกว่าช่วง: มี respiratory acidosis ร่วม` : v.co2.lt(a) ? `วัดได้ ${sig(v.co2)} ต่ำกว่าช่วง: มี respiratory alkalosis ร่วม` : `วัดได้ ${sig(v.co2)} อยู่ในช่วง`;
+        return { rows: [{ l: 'Expected PaCO₂', x, v: `${trim(a, 2)}–${trim(b, 2)}`, u: 'mmHg', t }], work: `1.5 × ${sig(v.hco3)} + 8 = ${trim(x, 2)} ± 2`, notes: low ? [] : ['HCO₃⁻ ไม่ต่ำ: แปลผลด้วยสูตรนี้ไม่ได้'] };
+      },
+      lim: ['ใช้เฉพาะเมื่อมี metabolic acidosis'], src: ['merckW', 'asn'],
+    },
+    nacor: {
+      n: 'Corrected Na', s: 'ตามน้ำตาล', th: 'Sodium เมื่อน้ำตาลสูง', f: [N('na', 'Na ที่วัดได้', 'meq', { ask: [100, 180] }), N('glu', 'Glucose', 'glu', { ask: [100, 1500] })],
+      say: 'Corrected Na = Na + factor × (glucose − 100) ÷ 100',
+      run(v) {
+        if (v.glu.lte(100)) return { rows: [{ l: 'Corrected Na', off: 'ไม่ต้องปรับเมื่อ glucose ไม่เกิน 100 mg/dL' }], work: '', notes: [] };
+        const L = [['1.6', 'Katz, ADA 2009'], ['2.4', 'Hillier 1999']].map(([k, s]) => ({ l: `Factor ${k}`, s, x: v.na.plus(v.glu.minus(100).div(100).times(k)), k }));
+        return { rows: L.map(r => ({ ...r, v: fix(r.x, 1), u: 'mEq/L' })), work: L.map(r => `${sig(v.na)} + ${r.k} × (${sig(v.glu)} − 100) ÷ 100 = ${fix(r.x, 1)}`).join('<br>'), notes: [] };
+      },
+      lim: ['AAFP 2015: งานวิจัยเล็ก (6 คน) พบว่า 2.4 แม่นกว่า ยังไม่มีข้อสรุป', 'Hillier พบว่าเหนือราว 400–440 mg/dL ค่าลดลงมากกว่านี้', 'คำนวณ osmolality ให้ใช้ Na ที่วัดได้ ไม่ใช่ค่าที่ปรับแล้ว'], src: ['ada9', 'aafp', 'hill'],
+    },
+    osmo: {
+      n: 'Osmolality', s: 'และ osmolal gap', th: 'ความเข้มข้นของเลือด', f: [N('na', 'Na ที่วัดได้', 'meq', { ask: [100, 180] }), N('glu', 'Glucose', 'glu', { ask: [60, 1500] }), N('bun', 'BUN', 'bun', { ask: [1, 200] }), N('eth', 'Ethanol', 'eth', { zero: 1, ask: [0, 600], opt: 1 }), N('mo', 'Osmolality ที่วัดได้', 'osm', { ask: [200, 500], opt: 1 })],
+      say: 'Total = 2 × Na + glucose ÷ 18 + BUN ÷ 2.8 (+ ethanol ÷ 4.6 หรือ 3.7)<br>Effective = 2 × Na + glucose ÷ 18<br>Gap = ที่วัดได้ − Total',
+      run(v) {
+        const ef = v.na.times(2).plus(v.glu.div(18)), t0 = ef.plus(v.bun.div('2.8')), e = v.eth && !v.eth.isZero(), base = `2 × ${sig(v.na)} + ${sig(v.glu)}/18`, rows = [], w = [];
+        const L = e ? [['4.6', 'ethanol ÷ 4.6 (CDC)'], ['3.7', 'ethanol ÷ 3.7 (Purssell)']].map(([k, s]) => [s, t0.plus(v.eth.div(k)), ` + ${sig(v.eth)}/${k}`]) : [['', t0, '']];
+        for (const [s, x, p] of L) { rows.push({ l: 'Total', s, x, v: fix(x, 0), u: 'mOsm/kg' }); w.push(`${base} + ${sig(v.bun)}/2.8${p} = ${fix(x, 1)}`); }
+        rows.push({ l: 'Effective', x: ef, v: fix(ef, 0), u: 'mOsm/kg' }); w.push(`${base} = ${fix(ef, 1)}`);
+        if (v.mo) for (const [s, x] of L) { const g = v.mo.minus(x); rows.push({ l: 'Osmolal gap', s, x: g, v: fix(g, 0).replace(/^−0$/, '0'), u: 'mOsm/kg' }); w.push(`${sig(v.mo)} − ${fix(x, 1)} = ${fix(g, 1)}`); }
+        return { rows, work: w.join('<br>'), notes: v.mo ? [...(v.eth ? [] : ['ยังไม่ได้หัก ethanol']), 'Gap ปกติไม่ได้ตัด toxic alcohol ออก'] : [] };
+      },
+      lim: ['ใช้ Na ที่วัดได้', 'Total ปกติ 280–295 ไม่รวม ethanol (AAFP) · gap ปกติ −14 ถึง +10 (CDC/ATSDR)', 'ใส่ BUN ไม่ใช่ urea ในหน่วย mg/dL'], src: ['ada9', 'aafp', 'atsdr', 'eth'],
+    },
+    bmi: {
+      n: 'BMI', s: 'Body mass index', th: 'ดัชนีมวลกาย', f: [N('wt', 'น้ำหนัก', 'kg', wtR), N('ht', 'ส่วนสูง', 'cm', htR)], say: 'BMI = น้ำหนัก (kg) ÷ ส่วนสูง (m)²',
+      run(v) {
+        const m = v.ht.div(100), x = v.wt.div(m.pow(2)), t = [['18.5', 'Underweight'], [25, 'Healthy weight'], [30, 'Overweight'], [35, 'Obesity class 1'], [40, 'Obesity class 2']].find(([c]) => x.lt(c))?.[1] || 'Obesity class 3 (severe)';
+        return { rows: [{ l: 'BMI', x, v: near(x, ['18.5', 25, 30, 35, 40], 1), u: 'kg/m²', t }], work: `${sig(v.wt)} ÷ ${sig(m)}² = ${fix(x, 2)}`, notes: [] };
+      },
+      lim: ['เกณฑ์ของ CDC ใช้กับอายุ 20 ปีขึ้นไป เด็กใช้เปอร์เซ็นไทล์', 'แยกไขมันกับกล้ามเนื้อไม่ได้'], src: ['cdcB', 'cdcF'],
+    },
+    bsa: {
+      n: 'BSA', s: 'Body surface area', th: 'พื้นที่ผิวกาย ผู้ใหญ่', f: [N('wt', 'น้ำหนัก', 'kg', wtR), N('ht', 'ส่วนสูง', 'cm', htR)], say: 'Mosteller = √(cm × kg ÷ 3600)<br>Du Bois = 0.007184 × kg<sup>0.425</sup> × cm<sup>0.725</sup>',
+      run(v) { const a = bsaM(v), b = d('0.007184').times(v.wt.pow('0.425')).times(v.ht.pow('0.725')); return { rows: [{ l: 'Mosteller', x: a, v: fix(a, 2), u: 'm²' }, { l: 'Du Bois', x: b, v: fix(b, 2), u: 'm²' }], work: `√(${sig(v.ht)} × ${sig(v.wt)} ÷ 3600) = ${fix(a, 3)}<br>0.007184 × ${sig(v.wt)}<sup>0.425</sup> × ${sig(v.ht)}<sup>0.725</sup> = ${fix(b, 3)}`, notes: b.lt('0.7') ? ['ต่ำกว่า 0.7 m²: Du Bois ให้ค่าน้อยเกินจริง'] : [] }; },
+      lim: ['ASCO 2012: ใช้สูตรมาตรฐานใดก็ได้'], src: ['asco', 'valc', 'most'],
+    },
+    schw: {
+      n: 'eGFR', s: 'Bedside Schwartz และ CKiD U25', th: 'การทำงานของไต เด็ก', f: [N('age', 'อายุ', 'age', { lo: 1, hi: 25, low: 'ใช้กับอายุ 1 ปีขึ้นไป', high: 'เกิน 25 ปี ใช้ CKD-EPI ในหน้า Medical' }), SEX, N('ht', 'ส่วนสูง', 'cm', { ask: [60, 200] }), N('scr', 'Creatinine', 'scr', { ask: [0.1, 15] })],
+      say: 'Bedside Schwartz = 0.413 × ส่วนสูง (cm) ÷ Scr<br>CKiD U25 = K × ส่วนสูง (m) ÷ Scr<br>K หญิง 36.1, ชาย 39.0 × 1.008<sup>(อายุ − 12)</sup> ถ้าอายุ 1 ถึงก่อน 12<br>× 1.023 หญิง, 1.045 ชาย<sup>(อายุ − 12)</sup> ถ้า 12 ถึงก่อน 18<br>K 41.4 หญิง, 50.8 ชาย ถ้า 18–25',
+      run(v) {
+        const f = v.sex === 'f', a = v.age, b = v.ht.times('0.413').div(v.scr), p = a.minus(12), k0 = f ? '36.1' : '39', g = a.lt(12) ? '1.008' : f ? '1.023' : '1.045';
+        const K = a.gte(18) ? d(f ? '41.4' : '50.8') : d(k0).times(d(g).pow(p)), u = K.times(v.ht.div(100)).div(v.scr), kid = a.lt(18), notes = [];
+        if (kid && a.gt(16)) notes.push('อายุเกิน 16: Bedside Schwartz นอกช่วงที่ศึกษา (1–16 ปี) NKF ใช้ถึงก่อน 18'); if (kid && b.gt(75)) notes.push('Bedside Schwartz เกิน 75: ไม่ได้ทดสอบในช่วงนี้');
+        return { rows: [kid ? { l: 'Bedside Schwartz', s: 'NKF แนะนำ', x: b, v: fix(b, 0), u: 'mL/min/1.73 m²' } : { l: 'Bedside Schwartz', off: 'ใช้ก่อนอายุ 18 ปี' }, { l: 'CKiD U25', s: 'NIDDK แนะนำ', x: u, v: fix(u, 0), u: 'mL/min/1.73 m²' }], notes,
+          work: (kid ? `0.413 × ${sig(v.ht)} ÷ ${sig(v.scr)} = ${fix(b, 1)}<br>` : '') + (kid ? `K = ${k0} × ${g}<sup>(${sig(a)} − 12)</sup> = ${sig(K, 4)}<br>` : '') + `${sig(K, 4)} × ${sig(v.ht.div(100))} ÷ ${sig(v.scr)} = ${fix(u, 1)}` };
+      },
+      lim: ['Bedside Schwartz ศึกษาในเด็กที่เป็น CKD ผู้เขียนแนะนำที่ GFR 15–75', 'creatinine ต้องวัดแบบเทียบมาตรฐาน IDMS และคงที่'], src: ['schw', 'niddkC', 'u25'],
+    },
+    pbsa: {
+      n: 'BSA', s: 'Mosteller และ Haycock', th: 'พื้นที่ผิวกาย เด็ก', f: [N('wt', 'น้ำหนัก', 'kg', { ask: [0.5, 120] }), N('ht', 'ส่วนสูง', 'cm', { ask: [25, 200] })], say: 'Mosteller = √(cm × kg ÷ 3600)<br>Haycock = 0.024265 × kg<sup>0.5378</sup> × cm<sup>0.3964</sup>',
+      run(v) { const a = bsaM(v), b = d('0.024265').times(v.wt.pow('0.5378')).times(v.ht.pow('0.3964')); return { rows: [{ l: 'Mosteller', x: a, v: fix(a, 2), u: 'm²' }, { l: 'Haycock', x: b, v: fix(b, 2), u: 'm²' }], work: `√(${sig(v.ht)} × ${sig(v.wt)} ÷ 3600) = ${fix(a, 3)}<br>0.024265 × ${sig(v.wt)}<sup>0.5378</sup> × ${sig(v.ht)}<sup>0.3964</sup> = ${fix(b, 3)}`, notes: a.lt('0.6') || b.lt('0.6') ? ['ต่ำกว่า 0.6 m²: เคมีบำบัดในทารกใช้ตารางขนาดยาแยก (COG)'] : [] }; },
+      lim: ['ฉลากยาของ FDA ที่ตรวจ (Valcyte, Cancidas) ใช้ Mosteller'], src: ['valc', 'most', 'hay', 'cog'],
+    },
+    cage: {
+      n: 'Corrected age', s: 'ทารกเกิดก่อนกำหนด', th: 'อายุปรับ', f: [{ k: 'dob', l: 'วันเกิด', date: 1 }, { k: 'on', l: 'วันที่ประเมิน', date: 1, today: 1 }, N('gw', 'อายุครรภ์แรกเกิด', 'wk', { half: 1, int: 1, lo: 20, hi: 36, low: 'ตรวจอายุครรภ์อีกครั้ง', high: 'ตั้งแต่ 37 สัปดาห์ไม่ต้องปรับ' }), N('gd', 'และอีก', 'day', { half: 1, int: 1, zero: 1, hi: 6, high: 'ใส่ 0–6 วัน', opt: 1 })],
+      say: 'อายุปรับ = อายุจริง − (40 สัปดาห์ − อายุครรภ์แรกเกิด)',
+      check: v => v.on < v.dob ? { on: 'ต้องไม่ก่อนวันเกิด' } : null,
+      run(v) {
+        const g = +v.gw * 7 + +(v.gd || 0), early = 280 - g, age = v.on - v.dob, due = v.dob + early, c = v.on - due, ym = span(v.dob, v.on), rows = [], notes = [], wd = n => `${Math.floor(n / 7)} สัปดาห์${n % 7 ? ` ${n % 7} วัน` : ''}`;
+        const old = v.on >= addMonths(v.dob, 36);
+        if (c < 0) rows.push({ l: 'อายุปรับ', off: 'ยังไม่ถึงกำหนดคลอด ดู Postmenstrual age' });
+        else if (old) rows.push({ l: 'อายุปรับ', off: 'อายุจริงครบ 3 ปีแล้ว ใช้อายุจริง' });
+        else rows.push({ l: 'อายุปรับ', x: d(c), v: wd(c), s: span(due, v.on), u: '' });
+        rows.push({ l: 'อายุจริง', x: d(age), v: wd(age), s: ym, u: '' });
+        if (c < 0) rows.push({ l: 'Postmenstrual age', x: d(g + age), v: wd(g + age), u: '' });
+        if (!old && v.on >= addMonths(v.dob, 24)) notes.push('หลังอายุ 2 ปี: บางแหล่งเลิกปรับที่ 2 ปี บางแหล่งที่ 3 ปี');
+        return { rows, notes, work: `เกิดก่อนกำหนด ${wd(early)} · ครบ 40 สัปดาห์วันที่ ${say(due)}<br>${age} วัน − ${early} วัน = ${comma(String(c))} วัน` };
+      },
+      lim: ['วัคซีนนับตามอายุจริง (CDC)'], src: ['fdaG', 'aapP', 'cdcV'],
+    },
+    dose: {
+      n: 'ขนาดยา', s: 'mg/kg ที่คุณใส่เอง', th: 'พร้อมขนาดสูงสุดและปริมาตร', f: [N('wt', 'น้ำหนัก', 'kgOnly', { ask: [0.5, 100] }), { k: 'per', l: 'ขนาดนี้คิด', pick: [['dose', 'ต่อครั้ง'], ['day', 'ต่อวัน']] },
+        N('amt', 'ขนาดยา', 'mgkg', { unit: v => v.per ? `mg/kg/${v.per}` : 'mg/kg', need: v => v.per ? '' : 'เลือกต่อครั้งหรือต่อวันก่อน', ask: [0.001, 200] }), N('n', 'ให้วันละ', 'n', { int: 1, ask: [1, 6], hi: 24, high: 'ไม่เกิน 24 ครั้ง/วัน' }),
+        N('m1', 'สูงสุดต่อครั้ง', 'mg', { opt: 1, half: 1 }), N('m2', 'สูงสุดต่อวัน', 'mg', { opt: 1, half: 1 }), N('cm', 'ความเข้มข้น', 'mg', { opt: 1, half: 1 }), N('cv', 'ในปริมาตร', 'ml', { opt: 1, half: 1 })],
+      say: 'mg/kg/dose: ต่อครั้ง = kg × mg/kg<br>mg/kg/day: ต่อครั้ง = kg × mg/kg ÷ จำนวนครั้ง<br>ปริมาตร = mg ต่อครั้ง ÷ ความเข้มข้น',
+      run(v) {
+        const day = v.per === 'day', raw = v.wt.times(v.amt).div(day ? v.n : 1), c2 = v.m2?.div(v.n), caps = [[v.m1, 'ต่อครั้ง'], [c2, 'ต่อวัน']].filter(c => c[0]).sort((a, b) => a[0].cmp(b[0])), cap = caps[0], hit = cap && raw.gt(cap[0]), x = hit ? cap[0] : raw, all = hit && cap[1] === 'ต่อวัน' ? v.m2 : x.times(v.n);
+        const mg = y => { const n = y.gte(100) ? 1 : y.gte(1) ? 2 : 3 - Math.floor(+D.log10(y)) - 1; return comma(plain(y.toDecimalPlaces(n, hit ? 1 : 4))); };      // at the limit: never shown above it
+        const rows = [{ l: 'ต่อครั้ง', s: `วันละ ${v.n} ครั้ง`, x, v: mg(x), u: 'mg', c: ' ต่อครั้ง' }, { l: 'รวมต่อวัน', x: all, v: mg(all), u: 'mg', c: ' ต่อวัน' }], notes = [], w = [`${sig(v.wt)} kg × ${sig(v.amt)} mg/kg/${v.per}${day ? ` ÷ ${v.n}` : ''} = ${sig(raw)} mg ต่อครั้ง`];
+        if (hit) { notes.push(`จำกัดที่ขนาดสูงสุด${cap[1]} คำนวณได้ ${mg(raw)} mg ต่อครั้ง`); if (cap[1] === 'ต่อวัน') w.push(`สูงสุดต่อวัน ${sig(v.m2)} mg ÷ ${v.n} = ${sig(c2)} mg ต่อครั้ง`); else w.push(`สูงสุดต่อครั้ง ${sig(v.m1)} mg`); }
+        const no = [v.m1 ? '' : 'ต่อครั้ง', v.m2 ? '' : 'ต่อวัน'].filter(Boolean); if (no.length) notes.push(`ยังไม่ได้ใส่ขนาดสูงสุด${no.join('และ')}`);
+        if (v.cm && v.cv) {
+          const y = x.times(v.cv).div(v.cm); let r = y.toDecimalPlaces(1); if (cap && r.times(v.cm).div(v.cv).gt(cap[0])) r = y.toDecimalPlaces(1, 1);
+          const p = r.minus(y).div(y).times(100), much = p.abs().gt(10), same = r.eq(y);
+          rows.push({ l: 'ปริมาตรต่อครั้ง', s: same ? '' : much ? 'น้อยเกินกว่าจะปัดเป็น 0.1 mL' : `ปัดเป็น ${trim(r, 1)} mL (${p.isNeg() ? '−' : '+'}${trim(p.abs(), 1)}%)`, x: y, v: y.lt(1) ? sig(y, 3) : trim(y, 2), u: 'mL', c: ' ต่อครั้ง', r: same || much ? null : r });
+          if (!same && !much && p.abs().gt(5)) notes.push('ปัดปริมาตรแล้วต่างเกิน 5%'); w.push(`${sig(x)} mg ÷ (${sig(v.cm)} mg / ${sig(v.cv)} mL) = ${sig(y, 4)} mL`);
+        } else if (v.cm || v.cv) rows.push({ l: 'ปริมาตรต่อครั้ง', off: 'ใส่ความเข้มข้นทั้ง mg และ mL' });
+        return { rows, notes, work: w.join('<br>') };
+      },
+      lim: ['ไม่มีขนาดยาแนะนำในนี้ ใส่ตามเอกสารกำกับยา', 'ไม่ควรเกินขนาดผู้ใหญ่ทั้งต่อครั้งและต่อวัน (PPA ระบุในเด็ก 40 kg ขึ้นไป)', 'ปัดแล้วขนาดยาต่างได้ไม่เกิน 10% (ISMP)'], src: ['ismp', 'ppa', 'ppaR'],
+    },
+  };
+  const FACES = {
+    med: { n: 'MEDICAL', t: 'Medical', groups: [['ไต', ['egfr', 'crcl', 'fena']], ['หัวใจและความดัน', ['qtc', 'map']], ['เกลือแร่และกรดด่าง', ['ag', 'wint', 'nacor', 'osmo']], ['ขนาดร่างกาย', ['bmi', 'bsa']]] },
+    ped: { n: 'PEDIATRIC', t: 'Pediatric', groups: [['', ['dose', 'schw', 'pbsa', 'cage']]] },
+  };
+
+  /* dates as whole days, so no clock or time zone can shift them */
+  const DAY = 864e5, dayOf = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); if (!m) return null; const t = Date.UTC(+m[1], +m[2] - 1, +m[3]); return new Date(t).getUTCDate() === +m[3] ? t / DAY : null; };
+  const ymd = n => { const t = new Date(n * DAY); return [t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()]; };
+  const addMonths = (n, k) => { const [y, m, dd] = ymd(n), last = new Date(Date.UTC(y, m + k + 1, 0)).getUTCDate(); return Date.UTC(y, m + k, Math.min(dd, last)) / DAY; };
+  const span = (a, b) => { let k = 0; while (addMonths(a, k + 1) <= b) k++; const r = b - addMonths(a, k), y = Math.floor(k / 12); return [y && `${y} ปี`, k % 12 && `${k % 12} เดือน`, r && `${r} วัน`].filter(Boolean).join(' ') || '0 วัน'; };
+  const say = n => { const [y, m, dd] = ymd(n); return `${dd}\u00a0${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m]}\u00a0${y}`; };
+
+  /* inputs: {k: {t: typed, u: unit, yes: true once an unusual number was confirmed}} , {k: 'f'} for a choice, {k: '2026-12-30'} for a date */
+  function run(id, inp) {
+    const c = C[id], v = {}, errs = {}, asks = {}; let open = 0;
+    for (const f of c.f) {
+      const i = inp[f.k];
+      if (f.pick) { if (f.pick.some(p => p[0] === i)) v[f.k] = i; else open++; continue; }
+      if (f.date) { const n = dayOf(i); if (n === null) open++; else v[f.k] = n; continue; }
+      const t = i?.t ?? ''; if (!/\d/.test(t)) { if (!f.opt || t) open++; continue; }
+      const U = Q[f.q][i.u || 0], raw = d(t); let e = '';
+      if (raw.isZero() && !f.zero) e = 'ต้องมากกว่า 0'; else if (f.int && !raw.isInt()) e = 'ใส่จำนวนเต็ม';
+      const x = e ? null : toBase(raw, U);
+      if (!e && f.lo !== undefined && x.lt(f.lo)) e = f.low; if (!e && f.hi !== undefined && x.gt(f.hi)) e = f.high;
+      if (e) { errs[f.k] = e; continue; }
+      if (f.ask && (x.lt(f.ask[0]) || x.gt(f.ask[1])) && !i.yes) { asks[f.k] = x.lt(f.ask[0]) ? 'ค่าต่ำผิดปกติ' : 'ค่าสูงผิดปกติ'; continue; }
+      v[f.k] = x;
+    }
+    const need = f => f.need?.(v); for (const f of c.f) if (f.need && need(f) && /\d/.test(inp[f.k]?.t || '')) errs[f.k] = need(f);
+    const stop = () => ({ ok: false, errs, asks, rows: [], notes: [], work: '' });
+    if (open || Object.keys(errs).length || Object.keys(asks).length) return stop();
+    const e = c.check?.(v); if (e) { Object.assign(errs, e); return stop(); }
+    return { ok: true, errs, asks, ...c.run(v) };
+  }
+  return { C, Q, S, FACES, run, convert, dayOf, sayDay: say };
+})();
+if (typeof module !== 'undefined') module.exports = Medical;
 /* Turns a value into a row the layout can draw. */
 const Format = (() => {
 'use strict';
@@ -7026,11 +7314,12 @@ const S = {
   mode: 'comp', docs: {}, ask: null, sel: {}, lfmt: 'auto', polar: false, base: 'dec',
   tab: { stat: 'data', eqn: 'in', mat: 'A', vec: 'A', tab: 'set', dist: 'in', ratio: 'in', pct: 'in' }, lsel: null,
   dist: { type: 'npd', v: {}, xs: [] }, ratio: { type: 'd', v: {} }, pct: [],
+  med: null, last: 'easy', mid: {}, units: {},      // the clinical side: which one, the one before it, the page open in each, the units last chosen
   easy: false, from: null,                         // the simple keypad, and the mode it was opened from
   eqn: 'p2', eq: {}, st: { type: 'one', freq: false, c: [] }, mats: {}, vecs: {}, tb: [],
 };
 S.cur.row = S.row;
-const KEEP = ['mode', 'polar', 'base', 'tab', 'eqn', 'eq', 'st', 'mats', 'vecs', 'tb', 'sel', 'docs', 'dist', 'ratio', 'pct', 'easy', 'from'];
+const KEEP = ['mode', 'polar', 'base', 'tab', 'eqn', 'eq', 'st', 'mats', 'vecs', 'tb', 'sel', 'docs', 'dist', 'ratio', 'pct', 'easy', 'from', 'med', 'last', 'mid', 'units'];
 
 const shownNow = () => S.res ? { v: Engine.save(S.res), fmt: S.fmt, eng: S.eng, note: S.note, multi: S.multi, again: S.again } : null;
 function dump() {
@@ -7049,6 +7338,7 @@ function restore(o) {
   S.hist = Array.isArray(o.hist) ? o.hist : [];
   for (const k of KEEP) if (o[k] !== undefined) S[k] = o[k];
   S.tab = { stat: 'data', eqn: 'in', mat: 'A', vec: 'A', tab: 'set', dist: 'in', ratio: 'in', pct: 'in', ...S.tab }; if (!MODES[S.mode]) S.mode = 'comp'; if (S.mode !== 'comp') S.easy = false; if (!MODES[S.from]) S.from = null;
+  if (!Medical.FACES[S.med]) S.med = null; if (!FACE[S.last]) S.last = 'easy'; for (const f in Medical.FACES) if (!inFace(f, S.mid[f])) delete S.mid[f];
   openDoc(o);
 }
 /* the formula and answer of the present mode, kept while another screen is open */
@@ -7831,7 +8121,9 @@ const EASY = { open: easyOpen, close: easyClose, sqrt: easyRoot, sq: () => easyP
 for (const d of '0123456789') EASY['d' + d] = () => easyDigit(d);
 let padHtml = '';
 function buildPad() {
-  const swapped = $('pad').classList.toggle('easy', S.easy) !== $('taps').classList.contains('easy'); $('taps').classList.toggle('easy', S.easy); Layout.group(S.easy);
+  const kind = S.med ? 'med' : S.easy ? 'easy' : 'sci', swapped = $('taps').dataset.kind !== kind; $('taps').dataset.kind = kind; Layout.group(S.easy);
+  for (const id of ['pad', 'taps']) for (const k of ['easy', 'med']) $(id).classList.toggle(k, kind === k);
+  if (S.med) { const html = medPad(); if (html !== padHtml) $('pad').innerHTML = padHtml = html; if (swapped) layTaps(); return; }
   if (S.easy) {
     const html = EASYPAD.map(([id, l, name, c]) => `<button type="button" data-k="${id}" data-n="${name}" class="${c}" aria-label="${name}"><span class="cap"><span class="m">${label(l, c === 'z' ? 19 : 34)}</span></span></button>`).join('');
     if (html !== padHtml) $('pad').innerHTML = padHtml = html; if (swapped) layTaps(); return;
@@ -7852,6 +8144,7 @@ const IDLE = { calc: new Set(), grid: new Set(['calc', 'solve', 'sd', 'ab', 'mp'
 const idle = id => IDLE[view()].has(id) || (id === 'sd' && S.mode === 'dist') || (S.mode === 'base' && offBase(id)) || (id === 'wrap' && view() === 'grid' && !S.row.length && !(S.mode === 'stat' && !S.ask));      // probabilities have no exact form
 const OPENS = new Set(['mode', 'rcl', 'sto', 'consts', 'conv', 'funcs', 'clr', 'setup', 'drg', 'f_mat', 'f_vec', 'f_stat', 'f_cplx', 'f_base']), READ = new Set([...OPENS, 'shift', 'alpha', 'hyp', 'sd', 'left', 'right', 'up', 'down']);
 function press(id) {
+  if (S.med) { medPress(id); return; }
   const v = view(), hyp = S.hyp; let stop = false, keep = false;
   if (idle(id)) { S.shift = S.alpha = false; render(); return; }
   if (v === 'list') {
@@ -7875,8 +8168,8 @@ let taps = [];
 function layTaps() {
   if (navigator.vibrate || !navigator.maxTouchPoints || !('switch' in HTMLInputElement.prototype)) return;
   const sw = c => `<input type="checkbox" switch tabindex="-1" autocomplete="off" class="${c}">`;
-  $('taps').innerHTML = (S.easy ? '' : `<div class="dp">${sw('').repeat(4)}</div>`) + padKeys().slice(S.easy ? 0 : 4).map(b => sw(b.className.match(/\b[noqrz]\b/)?.[0] || '')).join('');
-  taps = [...$('taps').querySelectorAll('input')]; $('taps').hidden = false;
+  $('taps').innerHTML = (S.easy || S.med ? '' : `<div class="dp">${sw('').repeat(4)}</div>`) + padKeys().slice(S.easy || S.med ? 0 : 4).map(b => sw(b.className.match(/\b[noqrz]\b/)?.[0] || '')).join('');
+  taps = [...$('taps').querySelectorAll('input')]; $('taps').hidden = $('pad').hidden;
 }
 $('taps').addEventListener('focusin', e => e.target.blur());      // nothing here for a keyboard or a screen reader to stop at
 const keyAt = t => { const all = padKeys(), k = taps.includes(t) ? taps.indexOf(t) : all.indexOf(t.closest('button')); return [k, all[k]]; };
@@ -7889,7 +8182,7 @@ const down = e => {
   downs = [...downs.filter(live), { k, id, p: e.pointerId, up: 0 }];
   if (OPENS.has(id)) return;                    // waits for the click, or the finger lands on the panel it opened
   press(id);
-  if (HOLD.has(id)) { const again = () => { if (id === 'del' && view() !== 'calc' && !S.row.length) return; press(id); held = setTimeout(again, 70); }; held = setTimeout(again, 420); }
+  if (HOLD.has(id)) { const again = () => { if (!S.med && id === 'del' && view() !== 'calc' && !S.row.length) return; press(id); held = setTimeout(again, 70); }; held = setTimeout(again, 420); }
 };
 const click = e => {
   const [k, b] = keyAt(e.target); if (!b) return;
@@ -7901,6 +8194,142 @@ for (const x of ['pointerup', 'pointercancel', 'blur']) addEventListener(x, letG
 addEventListener('pointerup', e => { for (const d of downs) if (d.p === e.pointerId && !d.up) { d.up = performance.now(); const r = padKeys()[d.k]?.getBoundingClientRect(); if (!r) continue; d.off = e.clientX < r.left - 9 || e.clientX > r.right + 9 || e.clientY < r.top - 9 || e.clientY > r.bottom + 9; } });
 addEventListener('pointercancel', e => { downs = downs.filter(d => d.p !== e.pointerId); });
 for (const id of ['pad', 'taps']) $(id).addEventListener('contextmenu', e => e.preventDefault());
+
+/* ---------- which calculator: scientific, simple, medical, pediatric ---------- */
+const FACE = {
+  sci: { t: 'Scientific', th: 'วิทยาศาสตร์', i: '<path d="M2.500 13.500h2.700l3 6L12.500 4.500h9M14.500 10.500l5.500 7M20 10.500l-5.500 7"/>' },
+  easy: { t: 'Simple', th: 'เครื่องคิดเลขธรรมดา', i: '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.700 7.500h6.600M9 12.500h.01M15 12.500h.01M9 16.700h.01M15 16.700h.01"/>' },
+  med: { t: 'Medical', th: 'สูตรแพทย์', i: '<path d="M6 3.500H4.500V9a4.500 4.500 0 0 0 9 0V3.500H12M9 13.500V16a4.500 4.500 0 0 0 9 0v-2.500"/><circle cx="18" cy="11.300" r="2.200"/>' },
+  ped: { t: 'Pediatric', th: 'สูตรเด็ก', i: '<circle cx="12" cy="12.500" r="8.500"/><path d="M12 4c-1.300 1-1.200 3 .5 3 1 0 1.500-.8 1.300-1.500M9 12h.01M15 12h.01M9 15.500c1.700 1.700 4.300 1.700 6 0"/>' },
+};
+const face = () => S.med || (S.easy ? 'easy' : 'sci'), inFace = (f, id) => !!id && Medical.FACES[f].groups.some(g => g[1].includes(id));
+const icon = (f, more = '') => `<svg viewBox="0 0 24 24"${more}>${FACE[f].i}</svg>`;
+/* a tap goes to the one used before */
+const other = () => S.last !== face() && FACE[S.last] ? S.last : face() === 'sci' ? 'easy' : 'sci';
+function setFace(f) {
+  const was = face(); if (f === was) return; S.last = was; S.shift = S.alpha = S.hyp = S.ins = false;
+  if (Medical.FACES[f]) { S.med = f; startCalc(S.mid[f]); buildPad(); }
+  else { S.med = null; if (S.easy !== (f === 'easy')) setEasy(f === 'easy'); else buildPad(); }
+}
+function faceButton() { const o = other(); $('easy').setAttribute('aria-label', `เปลี่ยนเป็น ${FACE[o].t} กดค้างเพื่อเลือกโหมด`); fill('easy', icon(o)); }
+function goFace(f) { setFace(f); closePanel(); render(); persist(); }
+{ /* press and hold the button, slide to one of the four, lift. Lifting where it began leaves the list open to tap; lifting anywhere else puts it away. */
+  const b = $('easy'), list = $('faces'), order = ['sci', 'easy', 'med', 'ped']; let p = null, timer = 0, hot = null, eaten = 0;
+  const shut = () => { clearTimeout(timer); timer = 0; list.hidden = true; hot = null; b.setAttribute('aria-expanded', 'false'); };
+  const mark = f => { if (f === hot) return; hot = f; for (const r of list.children) r.classList.toggle('hot', r.dataset.face === f); if (f) buzz(); };
+  const show = () => {
+    clearTimeout(timer); timer = 0; if (!list.hidden) return;
+    list.innerHTML = order.map(f => `<button type="button" role="menuitemradio" data-face="${f}" aria-checked="${face() === f}">${icon(f)}<b>${FACE[f].t}</b><small>${FACE[f].th}</small></button>`).join(''); list.hidden = false;
+    const r = b.getBoundingClientRect(), a = $('app').getBoundingClientRect(), w = list.offsetWidth; list.style.left = Math.max(8, Math.min(a.width - w - 8, r.left - a.left + r.width / 2 - w / 2)) + 'px'; list.style.top = r.bottom - a.top + 4 + 'px'; b.setAttribute('aria-expanded', 'true');
+  };
+  const under = e => [...list.children].find(r => { const q = r.getBoundingClientRect(); return e.clientX > q.left - 28 && e.clientX < q.right + 28 && e.clientY >= q.top && e.clientY < q.bottom; })?.dataset.face || null;
+  b.addEventListener('pointerdown', e => {
+    if (e.button || p) return; const was = !list.hidden; if (was) shut(); p = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, was }; try { b.setPointerCapture(e.pointerId); } catch {}
+    if (!was) timer = setTimeout(show, 280);
+  });
+  b.addEventListener('pointermove', e => {
+    if (e.pointerId !== p?.id) return; if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 12) { p.moved = true; if (timer) show(); }
+    if (!list.hidden) mark(under(e));
+  });
+  b.addEventListener('pointerup', e => {
+    if (e.pointerId !== p?.id) return; const q = p, f = hot; p = null;
+    if (!list.hidden) { if (f) { shut(); goFace(f); } else if (q.moved) shut(); return; }
+    shut(); if (!q.moved && !q.was) goFace(other());
+  });
+  b.addEventListener('pointercancel', () => { p = null; shut(); });
+  b.addEventListener('click', e => { if (!e.detail && !p) goFace(other()); });                    // a keyboard or a screen reader
+  b.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive: false }); b.addEventListener('contextmenu', e => e.preventDefault());
+  list.addEventListener('click', e => { const f = e.target.closest('button')?.dataset.face; if (f) { shut(); goFace(f); } });
+  addEventListener('pointerdown', e => { if (!list.hidden && !list.contains(e.target) && !b.contains(e.target)) { shut(); e.stopPropagation(); eaten = performance.now(); } }, true);
+  addEventListener('click', e => { if (eaten && performance.now() - eaten < 700) { e.stopImmediatePropagation(); e.preventDefault(); } eaten = 0; }, true);      // that tap only puts the list away: the key under it stays unpressed
+  for (const x of ['blur', 'resize']) addEventListener(x, () => { p = null; shut(); }); addEventListener('keydown', e => { if (e.key === 'Escape' && !list.hidden) { shut(); e.stopImmediatePropagation(); } }, true);
+}
+
+/* ---------- medical and pediatric ----------
+   What is typed here is about a patient: it lives in memory only, never in the history or in storage, and a page opened from the list starts empty. */
+const MD = { inp: {}, k: null, sel: false, hush: 0, undo: [], redo: [] };
+const calcNow = () => S.med && Medical.C[S.mid[S.med]] || null, numbers = c => c.f.filter(f => f.q);
+function startCalc(id) {
+  $('med').scrollTop = 0;
+  Object.assign(MD, { inp: {}, k: null, sel: false, undo: [], redo: [] }); clearTimeout(MD.hush); MD.hush = 0;
+  if (!id && wide.matches) id = Medical.FACES[S.med].groups[0][1][0]; if (!id) { delete S.mid[S.med]; return; }
+  S.mid[S.med] = id; const c = Medical.C[id];
+  for (const f of c.f) if (f.q) MD.inp[f.k] = { t: '', u: Math.min(S.units[f.q] || 0, Medical.Q[f.q].length - 1) }; else if (f.today) { const t = new Date(); MD.inp[f.k] = [t.getFullYear(), t.getMonth() + 1, t.getDate()].map(n => String(n).padStart(2, '0')).join('-'); }
+  MD.k = numbers(c)[0].k;
+}
+function openCalc(id) { startCalc(id); buildPad(); render(); persist(); }
+function medSave() { MD.undo.push(clone({ inp: MD.inp, k: MD.k })); if (MD.undo.length > 60) MD.undo.shift(); MD.redo = []; }
+function medStep(from, to) { const o = MD[from].pop(); if (!o) return; MD[to].push(clone({ inp: MD.inp, k: MD.k })); Object.assign(MD, o, { sel: false }); }
+/* the number being typed is not judged until the finger rests */
+function quiet() { clearTimeout(MD.hush); MD.hush = setTimeout(() => { MD.hush = 0; if (S.med) render(); }, 800); }
+const medRun = () => Medical.run(S.mid[S.med], Object.fromEntries(Object.entries(MD.inp).map(([k, i]) => [k, i?.t0 === undefined ? i : { t: i.t0, u: i.u0, yes: i.yes }])));
+function goTo(k) { MD.k = k; MD.sel = !!MD.inp[k]?.t; clearTimeout(MD.hush); MD.hush = 0; }
+function medPress(id) {
+  const c = calcNow(); if (!c) return; const L = numbers(c), at = L.findIndex(f => f.k === MD.k);
+  if (id === 'next' || id === 'prev') { const n = id === 'next' ? at + 1 : (at < 0 ? L.length : at) - 1; if (L[n]) goTo(L[n].k); else if (id === 'next') { MD.k = null; MD.sel = false; } }
+  else if (id === 'ac') { if (Object.values(MD.inp).some(i => typeof i === 'string' || i.t)) medSave(); const undo = MD.undo; startCalc(S.mid[S.med]); MD.undo = undo; }
+  else {
+    if (at < 0) { goTo(L[0].k); render(); return; }
+    const i = MD.inp[MD.k], was = i.t; let t = MD.sel && id !== 'del' ? '' : was;
+    if (id === 'del') t = MD.sel ? '' : t.slice(0, -1); else if (id === 'dot') { if (!t.includes('.')) t = (t || '0') + '.'; } else if (t.replace('.', '').length < 8) t = (t === '0' ? '' : t) + id[1];
+    if (t !== was) medSave(); MD.sel = false; MD.inp[MD.k] = { t, u: i.u }; quiet();
+  }
+  render();
+}
+function medKey(e) {
+  const k = /^\d$/.test(e.key) ? 'd' + e.key : { '.': 'dot', ',': 'dot', Backspace: 'del', Delete: 'ac', Enter: 'next', ArrowDown: 'next', ArrowUp: 'prev' }[e.key];
+  if (e.key === 'Escape') { if (calcNow() && !wide.matches) { openCalc(null); e.preventDefault(); } return; } if (k && calcNow()) { e.preventDefault(); medPress(k); }
+}
+const medPad = () => ['789', '456', '123'].map((r, n) => [...r].map(c => ['d' + c, [c], c, 'n']).concat([[EASYPAD.find(k => k[0] === 'del'), ['ac', 'AC', 'ล้างทุกช่อง', 'r'], ['prev', arrow('m6 14.500 6-6 6 6'), 'ช่องก่อนหน้า', 'o']][n]])).flat().concat([['d0', ['0'], '0', 'n'], ['dot', ['.'], 'จุดทศนิยม', 'n'], ['next', 'ถัดไป', 'ช่องถัดไป', 'q']])
+  .map(([id, l, name, k]) => `<button type="button" data-k="${id}" data-n="${name}" class="${k}" aria-label="${name}"><span class="cap"><span class="m">${label(l, 30)}</span></span></button>`).join('');
+const SWAP = '<svg viewBox="0 0 16 16"><path d="M3 5.500h9.500M10 3l2.500 2.500L10 8M13 10.500H3.500M6 8l-2.500 2.500L6 13"/></svg>', QUIET = '<p class="mq">สำหรับบุคลากรทางการแพทย์ ตรวจทานก่อนใช้</p>';
+const medList = () => Medical.FACES[S.med].groups.map(([h, ids]) => (h ? `<h3>${h}</h3>` : '') + ids.map(id => { const c = Medical.C[id]; return `<button class="ml" type="button" data-calc="${id}" aria-pressed="${wide.matches && S.mid[S.med] === id}"><b>${c.n}</b><span>${c.s}</span><small>${c.th}</small></button>`; }).join('')).join('') + QUIET;
+function medField(f, r) {
+  const i = MD.inp[f.k], head = l => `<span class="mn">${l}${f.opt ? '<i>ไม่บังคับ</i>' : ''}</span>`;
+  const say = !(MD.hush && MD.k === f.k) && (r.errs[f.k] ? `<p class="me">${r.errs[f.k]}</p>` : r.asks[f.k] ? `<p class="me">${r.asks[f.k]}<button type="button" data-yes="${f.k}">ใช้ค่านี้</button></p>` : '') || '';
+  if (f.pick) return `<div class="mf">${head(f.l)}<span class="mp">${f.pick.map(([v, l]) => `<button type="button" data-pick="${f.k}" data-v="${v}" aria-pressed="${i === v}">${l}</button>`).join('')}</span></div>`;
+  if (f.date) return `<div class="mf">${head(f.l)}<input type="date" data-date="${f.k}" value="${i || ''}" aria-label="${f.l}"></div>${say}`;
+  const U = Medical.Q[f.q], u = U[i.u], name = f.unit ? f.unit(MD.inp) : u[0], on = MD.k === f.k;
+  return (f.half ? '<div>' : '') + `<div class="mf${on ? ' on' : ''}"><button type="button" class="mt" data-fld="${f.k}" aria-pressed="${on}">${head(u[3] || f.l)}<span class="mv${on && MD.sel ? ' sel' : ''}">${i.t}${on && !MD.sel ? '<i></i>' : ''}</span></button>${U.length > 1 ? `<button type="button" class="mu" data-unit="${f.k}" aria-label="${name} แตะเพื่อเปลี่ยนหน่วย">${name}${SWAP}</button>` : `<span class="mu">${name}</span>`}</div>${say}` + (f.half ? '</div>' : '');
+}
+function medPage() {
+  const id = S.mid[S.med], c = Medical.C[id], r = medRun();
+  const res = r.ok ? r.rows.map((w, i) => w.off ? `<div class="mo"><span>${w.l}</span><em>${w.off}</em></div>` : `<button type="button" class="mo" data-res="${i}"><span>${w.l}${w.s ? `<small>${w.s}</small>` : ''}</span><b>${w.v}<small>${w.u}</small></b>${w.t ? `<em>${w.t}</em>` : ''}</button>`).join('') + r.notes.map(n => `<p>${n}</p>`).join('') : `<div class="mo"><span>${c.n}</span><b>–</b></div>`;
+  fill('medh', `${wide.matches ? '' : '<button type="button" data-back aria-label="กลับไปรายการ"><svg viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button>'}<h2>${c.n}</h2><span>${c.s}</span>`);
+  return c.f.map((f, i) => { const a = c.f[i - 1]?.half && c.f.slice(0, i).filter(x => x.half).length % 2; return (f.half && !a ? '<div class="mh">' : '') + medField(f, r) + (f.half && a ? '</div>' : ''); }).join('') + `<div class="mr${r.ok && r.rows.length + r.notes.length > 3 ? '' : ' st'}" aria-live="polite">${res}</div>`
+    + `<div class="mw">${r.work ? `<h3>แทนค่า</h3><p class="mx1">${r.work}</p>` : ''}<h3>สูตร</h3><p class="mx1">${c.say}</p><h3>ข้อจำกัด</h3><ul>${c.lim.map(l => `<li>${l}</li>`).join('')}</ul><h3>แหล่งที่มา</h3>${c.src.map(k => `<a href="${Medical.S[k][1]}" target="_blank" rel="noopener">${Medical.S[k][0]}</a>`).join('')}${QUIET}</div>`;
+}
+function renderMed() {
+  const cl = document.body.classList, c = calcNow(), box = $('med'), y = box.scrollTop, first = box.hidden;
+  for (const x of ['shift', 'alpha', 'hyp', 'easy', 'v-grid', 'v-list', 'fm']) cl.remove(x); cl.add('med'); cl.toggle('mhome', !c);
+  for (const id of ['angle', 'flag', 'mem', 'lcd', 'hist', 'loupe']) $(id).hidden = true; $('mode').textContent = Medical.FACES[S.med].n; box.hidden = false; $('medh').hidden = !c;
+  if ($('pad').hidden !== !c) { $('pad').hidden = !c; layTaps(); $('taps').hidden = !c || !taps.length; }
+  $('undo').disabled = !MD.undo.length; $('redo').disabled = !MD.redo.length;
+  if (!fill('med', c ? medPage() : medList()) && !first) return; box.scrollTop = y;
+  if (!c) return; const on = box.querySelector('.mf.on') || box.querySelector('.mr'), r = on.getBoundingClientRect(), low = on.nextElementSibling?.matches('.me') ? on.nextElementSibling.getBoundingClientRect().bottom : r.bottom, q = box.getBoundingClientRect(), st = (box.querySelector('.mr.st')?.offsetHeight || -10) + 10;
+  if (low > q.bottom - (on.matches('.mr') ? 0 : st) - 6) box.scrollTop += low - q.bottom + (on.matches('.mr') ? 0 : st) + 6; else if (r.top < q.top) box.scrollTop -= q.top - r.top + 4;
+}
+function leaveMed() {
+  document.body.classList.remove('med', 'mhome'); $('med').hidden = $('medh').hidden = true; for (const id of ['lcd', 'hist', 'pad']) $(id).hidden = false; $('taps').hidden = !taps.length;
+  Object.assign(MD, { inp: {}, k: null, undo: [], redo: [] }); clearTimeout(MD.hush); MD.hush = 0; fill('med', '');
+}
+$('medh').addEventListener('click', e => { if (e.target.closest('button')) openCalc(null); });
+$('med').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.calc) { openCalc(d.calc); return; }
+  if (d.fld) goTo(d.fld);
+  else if (d.pick) { medSave(); MD.inp[d.pick] = d.v; if (d.pick === 'per' && MD.inp.amt.t) { MD.inp.amt = { t: '', u: 0 }; goTo('amt'); } }          // mg/kg typed for the other meaning goes
+  else if (d.yes) { MD.inp[d.yes].yes = true; }
+  else if (d.unit) {
+    const f = calcNow().f.find(f => f.k === d.unit), i = MD.inp[f.k], r = medRun(), n = (i.u + 1) % Medical.Q[f.q].length; medSave(); S.units[f.q] = n; clearTimeout(MD.hush); MD.hush = 0;
+    if (!i.t || r.errs[f.k] || r.asks[f.k]) MD.inp[f.k] = { t: '', u: n };                      // a number that did not fit was most likely meant for the other unit
+    else { const t0 = i.t0 ?? i.t, u0 = i.u0 ?? i.u; MD.inp[f.k] = { t: n === u0 ? t0 : Medical.convert(t0, f.q, u0, n), u: n, t0, u0, yes: i.yes }; }
+    MD.k = f.k; MD.sel = !!MD.inp[f.k].t; persist();
+  }
+  else if (d.res) { const w = medRun().rows[d.res]; copy(`${w.v} ${w.u}${w.c || ''}`.trim()); return; }
+  render();
+});
+$('med').addEventListener('change', e => { const k = e.target.dataset.date; if (k) { medSave(); MD.inp[k] = e.target.value; render(); } });
 
 /* ---------- drawing the screen ---------- */
 let drawn = { carets: [] };
@@ -7978,6 +8407,7 @@ let place0 = '';
 const html = {};
 const fill = (id, h) => { if (html[id] === h) return false; $(id).innerHTML = html[id] = h; return true; };
 function render() {
+  faceButton(); if (S.med) { renderMed(); return; } if (!$('med').hidden) leaveMed();
   const v = view(), cl = document.body.classList, g = v === 'grid' ? grid() : null;
   cl.toggle('shift', S.shift); cl.toggle('alpha', S.alpha); cl.toggle('hyp', S.hyp);
   for (const x of ['calc', 'grid', 'list']) cl.toggle('v-' + x, v === x);
@@ -7986,7 +8416,6 @@ function render() {
   $('mem').textContent = inds; $('mem').hidden = !inds || !$('flag').hidden;
   if (S.easy) $('mem').hidden = true;
   $('angle').textContent = ANGLE[S.set.angle]; $('angle').hidden = S.easy; $('mode').textContent = S.easy ? 'SIMPLE' : MODES[S.mode][0]; cl.toggle('easy', S.easy);
-  $('easy').setAttribute('aria-label', S.easy ? 'เปลี่ยนเป็นเครื่องคิดเลขวิทยาศาสตร์' : 'เปลี่ยนเป็นเครื่องคิดเลขธรรมดา');
   fill('easy', S.easy ? '<svg viewBox="0 0 24 24"><path d="M2.500 13.500h2.700l3 6L12.500 4.500h9M14.500 10.500l5.500 7M20 10.500l-5.500 7"/></svg>' : '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.700 7.500h6.600M9 12.500h.01M15 12.500h.01M9 16.700h.01M15 16.700h.01"/></svg>');
   $('undo').disabled = !S.undo.length; $('redo').disabled = !S.redo.length;
   for (const b of $('pad').querySelectorAll('button')) {
@@ -8152,9 +8581,8 @@ function copy(t) {
 /* an answer worked out in the old unit goes away */
 const setAngle = a => setting(() => { S.set.angle = a; });
 function setting(change) { const was = rests(S.row); change(); if (view() === 'calc' && S.res && rests(S.row) !== was) { fresh(); at(S.row, S.row.length); } }
-for (const [id, f] of [['undo', () => step(S.undo, S.redo)], ['redo', () => step(S.redo, S.undo)], ['angle', () => { const a = ['deg', 'rad', 'gra']; setAngle(a[(a.indexOf(S.set.angle) + 1) % 3]); if (open_ === 'opts') panel('opts', true); }]])
+for (const [id, f] of [['undo', () => S.med ? medStep('undo', 'redo') : step(S.undo, S.redo)], ['redo', () => S.med ? medStep('redo', 'undo') : step(S.redo, S.undo)], ['angle', () => { const a = ['deg', 'rad', 'gra']; setAngle(a[(a.indexOf(S.set.angle) + 1) % 3]); if (open_ === 'opts') panel('opts', true); }]])
   $(id).onclick = () => { f(); render(); persist(); };
-$('easy').onclick = () => { setEasy(!S.easy); if (open_ && !wide.matches) closePanel(); else if (wide.matches) closePanel(); render(); persist(); };
 $('look').onclick = () => { setLook(isDark() ? 'light' : 'dark'); if (open_ === 'opts') panel('opts', true); }; $('hist').onclick = () => panel('hist'); $('forms').onclick = () => panel('forms'); $('opts').onclick = () => panel('opts'); $('mode').onclick = () => panel('mode');
 $('tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const { tab: k, v } = b.dataset;
@@ -8187,7 +8615,8 @@ const DATA = { eq: ['สมการ', () => Object.values(S.eq).some(c => c.som
   dist: ['ความน่าจะเป็น', () => S.dist.xs.length || Object.values(S.dist.v).some(Boolean), () => { S.dist.v = {}; S.dist.xs = []; for (const k in Modes.DISTS) S.sel['d' + k] = 0; }], ratio: ['อัตราส่วน', () => Object.values(S.ratio.v).some(Boolean), () => { S.ratio.v = {}; S.sel.rd = S.sel.rx = 0; }], pct: ['เปอร์เซ็นต์', () => S.pct.some(Boolean), () => { S.pct = []; S.sel.pct = 0; }] };
 const wipes = () => S.easy ? `<div class="set"><p>ล้างข้อมูล</p><div>${wipe('hist', 'ประวัติ', S.hist.length)}</div></div>` : `<div class="set"><p>ล้างข้อมูล</p><div>${wipe('hist', 'ประวัติ', S.hist.length)}${wipe('vars', 'ตัวแปร', Object.keys(S.vars).length)}${Object.entries(DATA).map(([k, [t, has]]) => wipe(k, t, has())).join('')}</div></div>`;
 const PANELS = {
-  mode: ['โหมด', () => `<div class="modes">${Object.entries(MODES).map(([k, [en, th]]) => `<button class="tile" type="button" data-mode="${k}" aria-pressed="${!S.easy && S.mode === k}"><b>${en}</b><small>${th}</small></button>`).join('')}<button class="tile" type="button" data-mode="easy" aria-pressed="${S.easy}"><b>SIMPLE</b><small>เครื่องคิดเลขธรรมดา</small></button></div>`],
+  meds: ['สูตร', () => medList()],
+  mode: ['โหมด', () => `<div class="modes${S.med ? ' turn' : ''}">${Object.entries(MODES).map(([k, [en, th]]) => `<button class="tile" type="button" data-mode="${k}" aria-pressed="${face() === 'sci' && S.mode === k}"><b>${en}</b><small>${th}</small></button>`).join('')}${['easy', 'med', 'ped'].map(k => `<button class="tile face" type="button" data-mode="${k}" aria-pressed="${face() === k}"><b>${FACE[k].t.toUpperCase()}</b><small>${FACE[k].th}</small></button>`).join('')}</div>`],
   stype: ['ชนิดของสถิติ', () => `<div class="modes">${TYPES.map(([k, l, th]) => `<button class="tile" type="button" data-st="${k}" aria-pressed="${S.st.type === k}">${label(l, 18)}<small>${th}</small></button>`).join('')}</div><div class="set"><p>คอลัมน์ความถี่ FREQ</p><div>${btn('freq', 'true', 'เปิด', S.st.freq)}${btn('freq', 'false', 'ปิด', !S.st.freq)}</div></div>`],
   dtype: ['ชนิดของการแจกแจง', () => `<div class="modes">${DTYPES.map(([k, l, th]) => `<button class="tile" type="button" data-dt="${k}" aria-pressed="${S.dist.type === k}"><b>${l}</b><small>${th}</small></button>`).join('')}</div>`],
   consts: ['ค่าคงที่ทางวิทยาศาสตร์', () => `<input id="q" type="search" placeholder="ค้นหาชื่อหรือสัญลักษณ์" aria-label="ค้นหาค่าคงที่" autocomplete="off" autocorrect="off" spellcheck="false"><div id="clist">${constList('')}</div>`],
@@ -8200,7 +8629,7 @@ const PANELS = {
   drg: ['หน่วยมุม', () => tiles([['uD', X('°'), 'องศา'], ['uR', ['T:▫', 'ur'], 'เรเดียน'], ['uG', ['T:▫', 'ug'], 'แกรเดียน']])],
   clr: ['ล้างข้อมูล', () => wipes().replace('<p>ล้างข้อมูล</p>', '')],
   opts: ['ตั้งค่า', () => { const s = S.set; return `
-    <div class="set"><p>โหมดสี</p><div>${btn('look', 'light', 'สว่าง', look0() === 'light')}${btn('look', 'dark', 'มืด', look0() === 'dark')}${btn('look', 'auto', 'ตามเครื่อง', look0() === 'auto')}</div></div>${S.easy ? wipes() : `
+    <div class="set"><p>โหมดสี</p><div>${btn('look', 'light', 'สว่าง', look0() === 'light')}${btn('look', 'dark', 'มืด', look0() === 'dark')}${btn('look', 'auto', 'ตามเครื่อง', look0() === 'auto')}</div></div>${S.med ? '' : S.easy ? wipes() : `
     <div class="set"><p>หน่วยมุม</p><div>${btn('angle', 'deg', 'Deg', s.angle === 'deg')}${btn('angle', 'rad', 'Rad', s.angle === 'rad')}${btn('angle', 'gra', 'Gra', s.angle === 'gra')}</div></div>
     <div class="set"><p>แสดงคำตอบเป็น</p><div>${btn('out', 'exact', 'เศษส่วนและราก', s.out === 'exact')}${btn('out', 'dec', 'ทศนิยม', s.out === 'dec')}</div></div>
     <div class="set"><p>เศษส่วนที่เกิน 1</p><div>${btn('mix', 'false', 'เศษเกิน', !s.mix)}${btn('mix', 'true', 'จำนวนคละ', s.mix)}</div></div>
@@ -8260,7 +8689,7 @@ function panel(name, stay) {
   $('ptitle').textContent = PANELS[name][0]; $('pbody').innerHTML = PANELS[name][1](); $('pbody').scrollTop = y;
 }
 /* beside the keys on a wide screen */
-const beside = () => S.easy ? 'hist' : 'consts';
+const beside = () => S.med ? 'meds' : S.easy ? 'hist' : 'consts';
 function closePanel() { open_ = ''; if (wide.matches) panel(beside()); else $('panel').hidden = true; }
 $('pclose').onclick = closePanel;
 $('pbody').addEventListener('input', e => { if (e.target.id === 'q') $('clist').innerHTML = constList(e.target.value); });
@@ -8272,7 +8701,8 @@ $('pbody').addEventListener('click', e => {
   if (d.c) typeIn('k:' + d.c);
   else if (d.cv) typeIn('cv:' + d.cv);
   else if (d.use) typeIn('v:' + d.use);
-  else if (d.mode) { if (d.mode === 'easy') setEasy(true); else if (S.easy) setEasy(false, d.mode); else setMode(d.mode); closePanel(); }
+  else if (d.mode) { if (FACE[d.mode]) setFace(d.mode); else { if (S.med || S.easy) S.last = face(); S.med = null; if (S.easy) setEasy(false, d.mode); else setMode(d.mode); } closePanel(); }
+  else if (d.calc) { openCalc(d.calc); if (wide.matches) panel('meds', true); else closePanel(); return; }
   else if (d.st) { reshape(() => { S.st.type = d.st; }); panel('stype', true); }
   else if (d.dt) { go(() => { S.dist.type = d.dt; S.tab.dist = 'in'; }); S.sel['d' + d.dt] = 0; closePanel(); }
   else if (d.sto) { if (store(d.sto)) panel('vars', true); else if (S.err) closePanel(); }
@@ -8308,6 +8738,7 @@ addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'Escape' && open_ && !wide.matches) { closePanel(); return; }
   if (e.key === 'Enter' && document.activeElement?.closest?.('button')?.matches(':focus-visible')) return;
+  if (S.med) { medKey(e); return; }
   if (S.easy) { const k = /^\d$/.test(e.key) ? 'd' + e.key : e.key === '%' ? 'pc' : KB[e.key]; if (k && (EASY[k] || ['ac', 'del', 'left', 'right', 'up', 'down'].includes(k))) { e.preventDefault(); press(k); } return; }
   const base = S.mode === 'base', k = /^\d$/.test(e.key) ? 'd' + e.key : base && /^[a-f]$/i.test(e.key) ? 'h' + e.key.toUpperCase() : KB[e.key]; if (!k) return;
   e.preventDefault(); if (base && !$('pad').querySelector(`[data-k="${k}"]:not(.idle)`)) return; press(k);
