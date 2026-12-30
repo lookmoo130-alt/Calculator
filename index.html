@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Calculator">
-<!-- BUILD 2026-12-30-1532 -->
-<meta name="build" content="2026-12-30-1532">
+<!-- BUILD 2026-12-30-1605 -->
+<meta name="build" content="2026-12-30-1605">
 <script>
 /* the chosen look, before anything is drawn, so the other one never flashes */
 try { const l = localStorage.getItem('sci-calc-look'); if (l === 'dark' || l === 'auto') document.documentElement.dataset.look = l; } catch {}
@@ -63,7 +63,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mark);outline-o
 #lcd{flex:1 1 0;min-height:0;display:flex;flex-direction:column;margin:0 max(13px,env(safe-area-inset-right,0px)) 2px max(13px,env(safe-area-inset-left,0px));color:var(--ink);background:var(--field);border-radius:16px;border:1px solid light-dark(#9fb3af,#0a2b33);box-shadow:inset 0 1px 0 light-dark(rgba(10,50,55,.16),rgba(0,0,0,.35)),0 1px 0 light-dark(rgba(255,255,255,.55),rgba(255,255,255,.05));overflow:hidden}
 #bar button{height:44px;min-width:44px;display:grid;place-items:center;border-radius:12px}
 #bar button:disabled{opacity:.28;cursor:default}
-#bar svg,#pclose svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#bar svg,#pclose svg,#forms svg,.dots svg,.pin{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #bar .chip,#flag,#mem{flex:none}
 #bar .chip{font-weight:650;font-size:15px;padding:0;min-width:52px;justify-items:start}
 #mode{white-space:nowrap}
@@ -107,7 +107,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mark);outline-o
 #expr.ml{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}#expr.mr{-webkit-mask-image:linear-gradient(270deg,transparent,#000 26px);mask-image:linear-gradient(270deg,transparent,#000 26px)}
 #expr.ml.mr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 26px calc(100% - 26px),transparent)}
 #grid.mb{-webkit-mask-image:linear-gradient(0deg,transparent,#000 24px);mask-image:linear-gradient(0deg,transparent,#000 24px)}
-.dig{display:flex;gap:8px;align-items:center;white-space:nowrap}.hr .r em{font:600 12.5px var(--ui);color:var(--dim);margin-right:9px}
+.dig{display:flex;gap:8px;align-items:center;white-space:nowrap}
 #side{flex:none;margin:auto 8px 6px 0;font-size:14px;font-weight:650;opacity:.85}
 .gap{flex:1}
 #expr{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;flex:1 1 0;overflow:auto;padding:4px 14px;display:flex;touch-action:pan-x pan-y;cursor:text;outline:none;scrollbar-width:none}
@@ -119,6 +119,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mark);outline-o
 #lens{position:absolute;left:0;top:0;transition:transform .07s linear}
 #lens i{position:absolute;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--mark)}
 #result{flex:none;min-height:62px;padding:2px 14px 8px;display:flex;overflow-x:auto;scrollbar-width:none;text-align:right;-webkit-user-select:none;user-select:none}
+#lcd{position:relative}#forms{position:absolute;left:5px;bottom:5px;width:44px;height:44px;display:grid;place-items:center;opacity:.8}#forms svg,.dots svg{width:24px;height:24px;stroke-width:3.4}.fm #result{margin-left:46px;padding-left:0}
 #out{margin:auto 0 auto auto;display:block}
 #out.msg{font-size:16px;line-height:1.4;color:var(--err);font-weight:600;margin:auto 0;text-align:left}
 
@@ -128,7 +129,7 @@ padding:4px max(9px,env(safe-area-inset-right,0px)) calc(max(var(--bot),10px) + 
 .keys.easy{grid-template-columns:repeat(28,minmax(0,1fr));grid-template-rows:minmax(0,.55fr) repeat(5,minmax(0,1fr));gap:9px 0;padding-top:10px;padding-left:max(8.5px,env(safe-area-inset-left,0px));padding-right:max(8.5px,env(safe-area-inset-right,0px))}
 .keys.easy>button,.keys.easy>input{grid-column:span 7}.keys.easy>.z{grid-column:span 4}
 #pad.easy .n .mx{transform:translateY(2.5px)}#pad.easy button{grid-template:0 minmax(0,1fr)/minmax(0,1fr);padding:0 4.5px}#pad.easy .z{padding:0 3px}#pad.easy .z .cap{border-radius:15px}#pad.easy .cap{border-radius:20px;font-size:25px}
-body.easy{--padh:var(--easyh)}.modes .whole{grid-column:1/-1}
+body.easy{--padh:var(--easyh)}
 /* on an iPhone each key has an invisible switch lying over it: a finger on a switch is the one thing there that gives a tick */
 #taps,.keys .dp{pointer-events:none}#taps{z-index:1}
 :where(#taps) input{width:100%;height:100%}#taps input{appearance:auto;opacity:0;margin:0;pointer-events:auto;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#pad .dp{pointer-events:auto}
@@ -185,13 +186,17 @@ body.easy{--padh:var(--easyh)}.modes .whole{grid-column:1/-1}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
 .tile{min-height:58px;border-radius:14px;background:var(--tile);box-shadow:var(--press);display:grid;place-items:center;padding:4px}
 .tile small{font-size:13px;color:var(--dim);line-height:1.2}
-.hr{gap:4px;padding:10px 0}.hr .r{justify-self:end}.hr>span{overflow-x:auto;scrollbar-width:none;max-width:100%}.hr>span::-webkit-scrollbar{display:none}
+.hr{padding:6px 0;min-height:0;grid-template-columns:minmax(0,1fr)}.hf,.hv>span,.fr .v{overflow-x:auto;scrollbar-width:none;max-width:100%}.hf::-webkit-scrollbar,.hv>span::-webkit-scrollbar,.fr .v::-webkit-scrollbar{display:none}
+.hf{min-height:40px;display:grid;align-items:center;justify-content:start;text-align:left}.hb{display:flex;align-items:center;gap:4px;min-width:0}.hb em{font:600 12.5px var(--ui);color:var(--dim);margin-left:auto;padding-right:5px;white-space:nowrap}
+.dots{flex:none;width:44px;height:44px;margin-left:-10px;display:grid;place-items:center;color:var(--dim)}.pin{flex:none;width:19px;height:19px;color:var(--alt);stroke-width:1.9}
+.hv{min-width:52px;min-height:44px;padding:0 13px;border-radius:13px;background:var(--tile);box-shadow:var(--press);display:grid;align-items:center;justify-items:end}.hv>span{display:flex;align-items:center}.hv.no{background:none;box-shadow:none;padding:0}
+.ha{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 4px}
+.fr{grid-template-columns:104px minmax(0,1fr);font-size:15px;color:var(--dim)}.fr .v{justify-self:end;color:var(--text)}.fr[aria-pressed=true] span:first-child{color:var(--alt);font-weight:650}
 .set{padding:10px 0;border-bottom:1px solid var(--line)}.set p{margin:0 0 6px;font-size:15px;font-weight:600}.set div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .none{color:var(--dim);padding:24px 0}
 .tile small:empty{display:none}.tile:disabled{opacity:.4}
 .tiles.two,.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.modes{display:grid;gap:9px;margin-top:4px}.modes .tile{min-height:62px}.modes b{font-size:16px;font-weight:700}
 .tile[aria-pressed=true]{background:var(--eq);color:var(--eqt)}.tile[aria-pressed=true] small{color:inherit}.tile[aria-pressed=true] .kc{fill:currentColor}
-.hr .r{display:flex;align-items:center}
 #panel .kc{fill:var(--alt)}
 #upd{position:absolute;z-index:6;left:50%;top:calc(var(--top) + 56px);transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;color:var(--eqt);background:var(--eq);border-radius:22px;box-shadow:0 3px 14px rgba(0,0,0,.35)}#upd button{min-height:44px;padding:0 4px 0 18px;font-size:15px;font-weight:650}#upd #updX{min-width:44px;padding:0 6px 0 0}
 #toast{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--field);font-size:14px;font-weight:600;padding:5px 12px;border-radius:9px;pointer-events:none}
@@ -203,13 +208,16 @@ body.easy{--padh:var(--easyh)}.modes .whole{grid-column:1/-1}
 .keys.easy{padding-left:max(13px,calc((100% - 560px)/2));padding-right:max(13px,calc((100% - 560px)/2))}
 }
 @media(max-height:500px) and (orientation:landscape){
+#bar{gap:0;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:4px}#bar button{min-width:27px;flex:0 1 44px}#bar .chip{min-width:37px!important}#flag,#mem{margin-left:2px;padding-left:5px;padding-right:5px}
 :root{--strip:14px;--lift:-1px;--drop:0px;--lab:.85}#pad [data-k=frac] .a{margin-bottom:1px}[data-k=frac] .m,[data-k=int] .m{transform:scale(.8)}#lcd{margin-bottom:12px}
 #app{max-width:none;grid-template:minmax(0,1fr)/minmax(0,.9fr) minmax(0,1.1fr)}
 .keys{grid-area:1/2;height:100%;gap:0;padding-top:calc(var(--top) + 8px);padding-bottom:calc(max(var(--bot),4px) + 4px)}#panel{grid-area:1/2;height:100%;padding-top:var(--top)}
 .keys.easy{gap:5px 0;padding-top:calc(var(--top) + 8px)}
 }
+@media(max-height:500px) and (orientation:landscape) and (max-width:700px){#app{grid-template-columns:1fr 1fr}}
 @media(max-height:700px) and (orientation:portrait){:root{--strip:16px;--lift:1px;--drop:1.3px;--lab:.85;--padh:438px}[data-k=frac] .m,[data-k=int] .m{transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){#lens{transition:none}#caret{animation:none}#pad .dn .cap{transform:none}}
+@media(max-height:600px) and (orientation:portrait){.v-calc #entry{min-height:30px}.v-calc #result{min-height:40px;padding-top:1px;padding-bottom:3px}#forms{bottom:0}}
 @media(max-width:340px){:root{--lab:.74}}
 @media(max-width:400px){#pad .f .m,#pad .f .av{transform:scale(.88)}#pad .s{font-size:11.5px}}
 </style>
@@ -235,6 +243,7 @@ body.easy{--padh:var(--easyh)}.modes .whole{grid-column:1/-1}
     <div id="entry"><span id="lab" hidden></span><div id="expr" role="textbox" aria-label="สูตร" tabindex="-1"><div id="sheet"><span id="caret"></span></div></div><button id="go" type="button" hidden></button></div>
     <div id="pick" hidden></div>
     <button id="result" type="button" aria-label="คัดลอกคำตอบ"><span id="side" hidden></span><span id="out" aria-live="polite"></span></button>
+    <button id="forms" type="button" aria-label="ดูคำตอบในรูปอื่น" hidden><svg viewBox="0 0 24 24"><path d="M5.500 12h.01M12 12h.01M18.500 12h.01"/></svg></button>
     </div>
     <div id="loupe" hidden aria-hidden="true"><div id="lens"></div></div>
   </section>
@@ -6539,6 +6548,8 @@ function easyParts(d) {
 }
 const easy = v => { const { m, e } = easyParts(v.d); return e === null ? chars(m) : sci(m, e); };
 const easyText = v => { const { m, e } = easyParts(v.d); return e === null ? m : `${m}e${e}`; };
+/* always as a × 10ⁿ */
+const power = v => { const r = v.d.toSignificantDigits(10); return sci(r.div(D(10).pow(r.e)).toFixed(), r.e); };
 /* engineering: exponent is a multiple of 3; shift moves it by 3 per press */
 function eng(v, st, shift) {
   if (v.d.isZero()) return chars('0');
@@ -6628,7 +6639,14 @@ const text = (v, polar) => {
   return one(v);
 };
 
-return { easy, easyText, decimal, exact, eng, dms, primes, text, group, real, compound, neat };
+/* a drawn answer as one line of text: 3/4, 1 1/2, 2√3, 5π/6, 2^3×5 */
+function line(row) {
+  let k = 0; const part = r => { const s = line(r); return /[+\-×]/.test(s) ? `(${s})` : s; };
+  return row.map(t => typeof t === 'string' ? (t === 'dot' ? '×' : t === 'pc' ? '%' : t === '°' ? '°′″'[k++ % 3] : t.startsWith('T:') ? '' : t)
+    : t.t === 'frac' ? `${part(t.n)}/${part(t.d)}` : t.t === 'mixed' ? `${line(t.w)} ${line(t.n)}/${line(t.d)}` : t.t === 'sqrt' ? '√' + part(t.x) : t.t === 'pow' ? '^' + line(t.e) : '').join('');
+}
+
+return { power, line, easy, easyText, decimal, exact, eng, dms, primes, text, group, real, compound, neat };
 })();
 if (typeof module !== 'undefined') module.exports = Format;
 /* NIST, 2022 CODATA adjustment (physics.nist.gov/cuu/Constants/Table/allascii.txt).
@@ -7006,13 +7024,13 @@ const S = {
   vars: {}, ans: null, preans: null, hist: [], hi: -1, undo: [], redo: [],
   set: { angle: 'deg', out: 'exact', num: 'norm', digits: 4, group: false, mix: false },
   mode: 'comp', docs: {}, ask: null, sel: {}, lfmt: 'auto', polar: false, base: 'dec',
-  tab: { stat: 'data', eqn: 'in', mat: 'A', vec: 'A', tab: 'set', dist: 'in', ratio: 'in' }, lsel: null,
-  dist: { type: 'npd', v: {}, xs: [] }, ratio: { type: 'd', v: {} },
+  tab: { stat: 'data', eqn: 'in', mat: 'A', vec: 'A', tab: 'set', dist: 'in', ratio: 'in', pct: 'in' }, lsel: null,
+  dist: { type: 'npd', v: {}, xs: [] }, ratio: { type: 'd', v: {} }, pct: [],
   easy: false, from: null,                         // the simple keypad, and the mode it was opened from
   eqn: 'p2', eq: {}, st: { type: 'one', freq: false, c: [] }, mats: {}, vecs: {}, tb: [],
 };
 S.cur.row = S.row;
-const KEEP = ['mode', 'polar', 'base', 'tab', 'eqn', 'eq', 'st', 'mats', 'vecs', 'tb', 'sel', 'docs', 'dist', 'ratio', 'easy', 'from'];
+const KEEP = ['mode', 'polar', 'base', 'tab', 'eqn', 'eq', 'st', 'mats', 'vecs', 'tb', 'sel', 'docs', 'dist', 'ratio', 'pct', 'easy', 'from'];
 
 const shownNow = () => S.res ? { v: Engine.save(S.res), fmt: S.fmt, eng: S.eng, note: S.note, multi: S.multi, again: S.again } : null;
 function dump() {
@@ -7030,7 +7048,7 @@ function restore(o) {
   S.vars = {}; for (const k of VARS) { const v = o.vars?.[k] && Engine.load(o.vars[k]); if (v) S.vars[k] = v; }
   S.hist = Array.isArray(o.hist) ? o.hist : [];
   for (const k of KEEP) if (o[k] !== undefined) S[k] = o[k];
-  S.tab = { stat: 'data', eqn: 'in', mat: 'A', vec: 'A', tab: 'set', dist: 'in', ratio: 'in', ...S.tab }; if (!MODES[S.mode]) S.mode = 'comp'; if (S.mode !== 'comp') S.easy = false; if (!MODES[S.from]) S.from = null;
+  S.tab = { stat: 'data', eqn: 'in', mat: 'A', vec: 'A', tab: 'set', dist: 'in', ratio: 'in', pct: 'in', ...S.tab }; if (!MODES[S.mode]) S.mode = 'comp'; if (S.mode !== 'comp') S.easy = false; if (!MODES[S.from]) S.from = null;
   openDoc(o);
 }
 /* the formula and answer of the present mode, kept while another screen is open */
@@ -7060,7 +7078,7 @@ function persist() { clearTimeout(timer); timer = setTimeout(keep, 150); }
 for (const x of ['pagehide', 'visibilitychange']) addEventListener(x, () => { if (timer) keep(); }, true);
 
 /* ---------- modes ---------- */
-const MODES = { comp: ['COMP', 'คำนวณทั่วไป'], cplx: ['CMPLX', 'จำนวนเชิงซ้อน'], stat: ['STAT', 'สถิติ'], base: ['BASE-N', 'เลขฐาน'], eqn: ['EQN', 'แก้สมการ'], mat: ['MATRIX', 'เมทริกซ์'], dist: ['DIST', 'ความน่าจะเป็น'], ratio: ['RATIO', 'อัตราส่วน'], tab: ['TABLE', 'ตารางฟังก์ชัน'], vec: ['VECTOR', 'เวกเตอร์'] };
+const MODES = { comp: ['COMP', 'คำนวณทั่วไป'], cplx: ['CMPLX', 'จำนวนเชิงซ้อน'], stat: ['STAT', 'สถิติ'], base: ['BASE-N', 'เลขฐาน'], eqn: ['EQN', 'แก้สมการ'], mat: ['MATRIX', 'เมทริกซ์'], dist: ['DIST', 'ความน่าจะเป็น'], ratio: ['RATIO', 'อัตราส่วน'], pct: ['PERCENT', 'เปลี่ยนไปกี่ %'], tab: ['TABLE', 'ตารางฟังก์ชัน'], vec: ['VECTOR', 'เวกเตอร์'] };
 /* calc: formula and answer; grid: boxes to fill in; list: answers to read */
 function view() {
   if (S.ask) return 'grid';
@@ -7069,7 +7087,7 @@ function view() {
 }
 /* leaves one screen for another; half-typed numbers are entered on the way out */
 /* undo for boxes: a copy of all the data */
-const dataNow = () => ({ data: clone({ eq: S.eq, st: S.st, mats: S.mats, vecs: S.vecs, tb: S.tb, dist: S.dist, ratio: S.ratio, ask: S.ask }), sel: clone(S.sel) });
+const dataNow = () => ({ data: clone({ eq: S.eq, st: S.st, mats: S.mats, vecs: S.vecs, tb: S.tb, dist: S.dist, ratio: S.ratio, pct: S.pct, ask: S.ask }), sel: clone(S.sel) });
 function rememberData() { S.undo = [...S.undo.filter(u => u.data).slice(-30), dataNow()]; S.redo = []; }
 function go(change) {
   const v = view();
@@ -7082,6 +7100,7 @@ function setTab(t) {
   if (S.tab[S.mode] === t) return;
   go(() => { if (t === 'out') { S.lfmt = 'auto'; if (S.mode !== 'stat' && !S.ask) S.sel[grid().key] = 0; } S.tab[S.mode] = t; });
   if (t === 'out' && (S.mode === 'dist' || S.mode === 'ratio')) { const l = (answers().items || []).filter(i => isVal(i[1])); if (l.length === 1) takeItem(answers().items.indexOf(l[0])); }
+  if (t === 'out' && S.mode === 'pct' && answers().items) takeItem(0);
 }
 const isVal = v => v !== undefined && v !== 'err';
 /* an answer in a list becomes Ans, ready for STO */
@@ -7089,7 +7108,7 @@ const listVal = k => { const a = answers(); return a.table ? a.table[Math.floor(
 function takeItem(k) { S.lsel = k; S.preans = S.ans; S.ans = listVal(k); }
 function setMode(m) { go(() => { S.ask = null; S.mode = m; if (HOME[m]) S.tab[m] = HOME[m]; }); buildPad(); }
 /* where the boxes are, for the modes that show their answers as a list */
-const HOME = { eqn: 'in', tab: 'set', dist: 'in', ratio: 'in' };
+const HOME = { eqn: 'in', tab: 'set', dist: 'in', ratio: 'in', pct: 'in' };
 
 /* ---------- boxes to fill in ----------
    a cell is {r: what was typed, v: its value}; blank ones count as 0 */
@@ -7139,9 +7158,11 @@ function grid() {
     const R = S.ratio, ps = R.type === 'd' ? 'ABD' : 'ABC';
     return { key: 'r' + R.type, cols: 1, n: 3, get: k => R.v[ps[k]], set: (k, c) => { R.v[ps[k]] = c; out = null; }, name: k => Vx(ps[k]), side: k => Vx(ps[k]), blank: () => '', done: () => setTab('out'), act: 'หา X', ready: [...ps].every(p => R.v[p]) };
   }
+  if (m === 'pct') return { key: 'pct', cols: 1, n: 2, sideW: 84, get: k => S.pct[k], set: (k, c) => { S.pct[k] = c; out = null; }, name: k => ['T:' + PC[k]], side: k => PC[k], blank: () => '', done: () => setTab('out'), act: 'คำนวณ', ready: !!(S.pct[0] && S.pct[1]) };
   const c = S.tb;
   return { key: 'tb', cols: 1, n: 5, get: k => c[k], set: (k, v) => { c[k] = v; out = null; }, name: k => TB[k][0], side: k => TB[k][0], blank: k => TB[k][1] || '', raw: k => k < 2, done: () => setTab('out'), act: 'ดูตาราง', ready: !!c[0] };
 }
+const PC = ['ค่าเก่า', 'ค่าใหม่'];
 /* the boxes of DIST: symbol, what is written beside the box, what an empty one stands for */
 const DP = { x: [Vx('x')], mu: [Vx('μ'), 'ค่าเฉลี่ย μ', '0'], sd: [Vx('σ'), 'SD σ', '1'], lo: [['T:Lower'], 'ค่าล่าง Lower', '−∞'], hi: [['T:Upper'], 'ค่าบน Upper', '∞'], area: [['T:Area'], 'พื้นที่ซ้าย Area'], N: [Vx('N'), 'จำนวนครั้ง N'], p: [Vx('p'), 'โอกาสต่อครั้ง p'], la: [Vx('λ'), 'ค่าเฉลี่ย λ'] };
 const cellOf = p => p === 'x' ? S.dist.xs[0] : S.dist.v[p];
@@ -7404,12 +7425,25 @@ function clear() { if (S.row.length || S.res) remember(); S.row = []; at(S.row, 
    The same formula and answer as COMP, with other keys: a pressed operator replaces the one before it, ± turns the
    number at the cursor round, % after + or − is a share of what stands before, = again repeats the last step. */
 const OPS4 = new Set(['+', '-', '×', '÷']);
-/* the answer on screen, to carry on from: its digits when they are all there, otherwise the value itself */
-function answerNow() {
-  const v = S.res.pair ? S.res.pair[0] : S.res; if (!isReal(v)) return ['Ans'];
+/* the answer on screen, to carry on from */
+const answerNow = () => { const v = S.res.pair ? S.res.pair[0] : S.res; return isReal(v) ? asTyped(v) : ['Ans']; };
+/* a value as it would be typed: its digits when they are all there, otherwise the value itself */
+function asTyped(v) {
   const neg = v.d.isNegative() && !v.d.isZero(), a = neg ? Engine.neg(v) : v, s = a.d.toFixed();
   const plain = s.length <= 17 && a.d.toSignificantDigits(15).eq(a.d);
   return [...(neg ? ['-'] : []), ...(plain ? s : [Engine.hold(a)])];
+}
+/* an earlier answer goes in where the cursor is, looking as it does in the history, with a × where two numbers would run together */
+function asInput(v, h) {
+  if (S.mode === 'base' && view() === 'calc') { if (!v.d.isInteger() || v.d.abs().gt(2147483647)) return null; const s = Modes.baseText(BigInt(v.d.toFixed(0)), S.base); return s[0] === '-' ? ['(', '-', ...Modes.digitsRow(s.slice(1)), ')'] : Modes.digitsRow(s); }
+  if (S.easy) return asTyped(v);
+  const a = answerRow(v, 'auto', h.row, 0, h), r = a.fmt === 'exact' || a.fmt === 'mixed' ? Format.exact(v, false) || asTyped(v) : asTyped(v);
+  return r.some(t => t === '-' || t === '+') ? ['(', ...r, ')'] : r;
+}
+function bringIn(v, h) {
+  if (view() === 'list') setTab(HOME[S.mode] || 'calc');
+  const t = asInput(v, h); if (!t) { toast('ใส่ได้เฉพาะจำนวนเต็ม'); return false; }
+  begin(false); times(); put(...t); const n = S.cur.row[S.cur.i]; if (startsNew(n) || isDigit(n)) S.cur.row.splice(S.cur.i, 0, '×'); return true;
 }
 const spanAt = (row, i) => { let s = i, e = i; while (isDigit(row[s - 1])) s--; while (isDigit(row[e])) e++; return [s, e]; };
 const signAt = (row, i) => row[i] === '-' && (i === 0 || OPS4.has(row[i - 1]) || row[i - 1] === ',' || isOpen(row[i - 1]));
@@ -7528,7 +7562,7 @@ function fault(e, part, from = 0) {
 function settle(v, row = S.row) {
   S.res = v; S.preans = S.ans; S.ans = v.pair ? v.pair[0] : v; S.err = ''; S.fmt = 'auto'; S.eng = 0;
   if (v.pair) { S.vars.x = v.pair[0]; S.vars.y = v.pair[1]; }
-  S.hist.unshift({ row: clone(row), v: Engine.save(v), a: S.set.angle, m: S.mode, b: S.base, p: S.polar, n: S.note?.name }); if (S.hist.length > 100) S.hist.pop();
+  S.hist.unshift({ row: clone(row), v: Engine.save(v), a: S.set.angle, m: S.mode, b: S.base, p: S.polar, n: S.note?.name }); if (S.hist.length > 100) { const k = S.hist.findLastIndex(h => !h.k); S.hist.splice(k < 1 ? 100 : k, 1); }
   S.hi = 0; return true;
 }
 function equals(fmt) {
@@ -7554,8 +7588,26 @@ function answerRow(v, fmt, row, eng = 0, o = {}) {
   if (fmt === 'auto') fmt = v.s ? 'dms' : st.out === 'exact' && !typedDecimal(row || []) ? 'exact' : 'dec';
   if (!isReal(v)) return Format.compound(v, fmt === 'dec' ? 'dec' : 'exact', st, (o.p ?? S.polar) ? polarOf(v, true) : null);
   const r = fmt === 'exact' ? Format.exact(v, st.mix) : fmt === 'mixed' ? Format.exact(v, !st.mix) : fmt === 'dms' ? Format.dms(v)
-    : fmt === 'prime' ? Format.primes(v) : fmt === 'eng' ? Format.eng(v, st, eng) : null;
+    : fmt === 'prime' ? Format.primes(v) : fmt === 'eng' ? Format.eng(v, st, eng) : fmt === 'sci' ? Format.power(v) : fmt === 'pct' ? percent(v, st) : null;
   return { row: r || Format.decimal(v, st), fmt: r ? fmt : 'dec' };
+}
+const percent = (v, st) => [...Format.decimal(Engine.inner.mul(v, rat(100)), st), 'pc'];
+/* the answer on screen in every shape it has: label, row, and how the screen shows that shape (nothing: only to copy) */
+function shapes() {
+  const v = S.res; if (!v || S.err || S.mode === 'base' || !isReal(v)) return [];
+  const st = { group: S.set.group }, d = v.d, whole = d.isInteger(), small = d.abs(), l = [], add = (n, row, fmt) => { if (row) l.push({ n, row, fmt }); };
+  const f = Format.exact(v, false), m = Format.exact(v, true), dec = S.easy ? Format.easy(v) : Format.decimal(v, st), p = Format.primes(v), e = d.isZero() ? 0 : d.toSignificantDigits(10).e;
+  add(Engine.isRat(v.x || []) ? 'เศษส่วน' : 'ค่าแน่นอน', f, S.set.mix ? 'mixed' : 'exact');
+  if (m?.some(t => t.t === 'mixed')) add('จำนวนคละ', m, S.set.mix ? 'exact' : 'mixed');
+  add('ทศนิยม', dec, 'dec');
+  if (!whole && small.lt(100)) add('เปอร์เซ็นต์', percent(v, st), 'pct');
+  if (p && p.some(t => t === '×' || t.t)) add('ตัวประกอบ', p, 'prime');
+  if (e) add('× 10ⁿ', Format.power(v), 'sci');
+  if (S.easy) return l;
+  if (e % 3 && Math.floor(e / 3)) add('ENG', Format.eng(v, st, 0), 'eng');
+  if (!whole && small.gte(1 / 3600)) add('° ′ ″', Format.dms(v), 'dms');
+  if (whole && d.gte(2) && d.lte(4294967295)) for (const [b, n, from] of [['hex', 'ฐานสิบหก', 10], ['bin', 'ฐานสอง', 2], ['oct', 'ฐานแปด', 8]]) if (d.gte(from)) add(n, baseRow(v, b));
+  return l;
 }
 function baseRow(v, b) {
   const t = v.d.trunc(); if (t.abs().gt(4294967295)) return ['T:เกิน 32 บิต'];
@@ -7610,11 +7662,11 @@ function setBase(b) {
 /* ---------- answers of EQN, STAT and TABLE ---------- */
 let out = null;
 const listDecimal = () => S.mode === 'eqn' && S.eq[S.eqn].some(c => c?.r && typedDecimal(c.r)) || S.mode === 'ratio' && Object.values(S.ratio.v).some(c => c?.r && typedDecimal(c.r)) || S.mode === 'tab' && S.tb.some(c => c?.r && typedDecimal(c.r));
-const listFmt = () => S.lfmt !== 'auto' ? S.lfmt : S.set.out === 'dec' || S.mode === 'stat' || S.mode === 'dist' || listDecimal() ? 'dec' : 'exact';
+const listFmt = () => S.lfmt !== 'auto' ? S.lfmt : S.set.out === 'dec' || ['stat', 'dist', 'pct'].includes(S.mode) || listDecimal() ? 'dec' : 'exact';
 function answers() {
-  const key = S.mode + JSON.stringify(S.mode === 'eqn' ? [S.eqn, S.eq[S.eqn]] : S.mode === 'stat' ? S.st : S.mode === 'dist' ? S.dist : S.mode === 'ratio' ? S.ratio : [S.tb, S.set.angle, S.mats, S.vecs, S.set.num, S.set.digits, [S.ans, S.preans, ...VARS.map(k => S.vars[k])].map(v => v ? Engine.save(v) : 0)], (k, v) => typeof v === 'bigint' ? String(v) : v);
+  const key = S.mode + JSON.stringify(S.mode === 'eqn' ? [S.eqn, S.eq[S.eqn]] : S.mode === 'stat' ? S.st : S.mode === 'dist' ? S.dist : S.mode === 'ratio' ? S.ratio : S.mode === 'pct' ? S.pct : [S.tb, S.set.angle, S.mats, S.vecs, S.set.num, S.set.digits, [S.ans, S.preans, ...VARS.map(k => S.vars[k])].map(v => v ? Engine.save(v) : 0)], (k, v) => typeof v === 'bigint' ? String(v) : v);
   if (out?.key === key) return out;
-  try { out = { key, ...(S.mode === 'eqn' ? solveEqn() : S.mode === 'stat' ? readStat() : S.mode === 'dist' ? readDist() : S.mode === 'ratio' ? readRatio() : makeTable()) }; }
+  try { out = { key, ...(S.mode === 'eqn' ? solveEqn() : S.mode === 'stat' ? readStat() : S.mode === 'dist' ? readDist() : S.mode === 'ratio' ? readRatio() : S.mode === 'pct' ? readPct() : makeTable()) }; }
   catch (e) { if (!e.kind) throw e; out = { key, msg: e.message }; }
   return out;
 }
@@ -7661,6 +7713,13 @@ function readRatio() {
   const { type: t, v } = S.ratio; if (!grid().ready) return { msg: 'ยังใส่ค่าไม่ครบ' };
   const c = cellRow(v[t === 'd' ? 'D' : 'C']), x = Modes.ratio(t, num0(v.A), num0(v.B), num0(v[t === 'd' ? 'D' : 'C']));
   return { items: [[Vx('X'), x]], cap: f => { const X = listRow(x, f); return [...cellRow(v.A), COLON, ...cellRow(v.B), 'eq', ...(t === 'd' ? [...X, COLON, ...c] : [...c, COLON, ...X])]; } };
+}
+/* from an old value to a new one, measured against the size of the old */
+function readPct() {
+  if (!grid().ready) return { msg: 'ยังใส่ค่าไม่ครบ' };
+  const { add, mul, div, neg } = Engine.inner, a = num0(S.pct[0]), b = num0(S.pct[1]), d = add(b, neg(a)), up = d.d.gte(0); if (a.d.isZero()) return { msg: 'ค่าเก่าเป็น 0 คิดเป็น % ไม่ได้' };
+  const pct = mul(div(d, a.d.isNegative() ? neg(a) : a), rat(100));
+  return { items: [[[d.d.isZero() ? 'T:เปลี่ยนไป' : up ? 'T:เพิ่มขึ้น' : 'T:ลดลง'], up ? pct : neg(pct), '', ['pc']], [['T:ผลต่าง'], d], [['T:ใหม่ ÷ เก่า'], div(b, a)]] };
 }
 function makeTable() {
   const g = k => valOf(S.tb[k]) || rat(TB[k][1]); if (!S.tb[0]) return { msg: 'ยังไม่ได้ใส่ f(x)' };
@@ -7913,7 +7972,7 @@ function listHtml() {
   }
   const cx = S.mode === 'eqn' && a.items.some(i => i[1]?.im), pol = (v, l) => `<button type="button" data-polar="${v}" aria-pressed="${S.polar === v}">${draw1(l, 16)}</button>`;
   return (a.cap ? `<div class="cap0">${fit(a.cap(f), 380, 20, 12).svg}</div>` : '') + (cx ? `<div class="pol">${pol(false, ['v:a', '+', 'v:b', 'i'])}${pol(true, ['v:r', '∠', 'v:θ'])}</div>` : '')
-    + a.items.map(([l, v, more], k) => !isVal(v) ? `<p class="sec${v ? ' er' : ''}">${l}</p>` : `<button type="button" class="item" data-l="${k}" aria-pressed="${S.lsel === k}" data-copy="${Format.text(v, polarOf(v))}"><span>${fit([...l, 'eq'], 215, 20, 12).svg}</span><span class="v">${fit(listRow(v, f), 270, 22, 14).svg}</span>${more ? `<small>${more}</small>` : ''}</button>`).join('');
+    + a.items.map(([l, v, more, unit = []], k) => !isVal(v) ? `<p class="sec${v ? ' er' : ''}">${l}</p>` : `<button type="button" class="item" data-l="${k}" aria-pressed="${S.lsel === k}" data-copy="${Format.text(v, polarOf(v))}${Format.line(unit)}"><span>${fit([...l, 'eq'], 215, 20, 12).svg}</span><span class="v">${fit([...listRow(v, f), ...unit], 270, 22, 14).svg}</span>${more ? `<small>${more}</small>` : ''}</button>`).join('');
 }
 let place0 = '';
 const html = {};
@@ -7940,11 +7999,14 @@ function render() {
     const c = $('grid').querySelector('.cell[aria-pressed=true]'), a = $('grid'), r = c?.getBoundingClientRect(), q = a.getBoundingClientRect();
     if (r) { if (r.top < q.top + 26) a.scrollTop -= q.top + 26 - r.top; else if (r.bottom > q.bottom - 4) a.scrollTop += r.bottom - q.bottom + 4; if (r.left < q.left + 30) a.scrollLeft -= q.left + 30 - r.left; else if (r.right > q.right - 4) a.scrollLeft += r.right - q.right + 4; }
   }
-  if (v === 'list') { drawn = { carets: [] }; $('pick').hidden = true; edges(); return; }
+  if (v === 'list') { drawn = { carets: [] }; $('pick').hidden = $('forms').hidden = true; refresh(); edges(); return; }
   $('lab').hidden = !g; $('go').hidden = !(g?.done && g.ready);
   if (g) { const n = g.name(sel(g)); fill('lab', draw1(n.at(-1) === 'eq' || n[0] === 'T:=' ? n : [...n, 'eq'], 19)); $('go').textContent = g.act; }
-  showAnswer(); showFormula(g);
+  const many = v === 'calc' && shapes().length > 1; $('forms').hidden = !many; cl.toggle('fm', many);
+  showAnswer(); showFormula(g); refresh();
 }
+/* the list of shapes follows the answer */
+function refresh() { if (open_ === 'forms') { if ($('forms').hidden) closePanel(); else panel('forms', true); } }
 /* elements that don't show all their digits: the first of them is picked, so its full value is on screen */
 const members = v => v.m ? v.m : v.v ? [v.v] : null;
 const digitsOf = (v, short) => JSON.stringify(answerRow(v, S.fmt, S.row, 0, { m: 'comp', short }).row);
@@ -7958,6 +8020,7 @@ function showAnswer() {
     const a = answerRow(S.res, S.fmt, S.row, S.eng), row = S.note ? ['v:' + S.note.name, 'eq', ...a.row] : a.row, flat = S.mode === 'base', w = box.clientWidth - (flat ? 26 : 40);
     let d = fit(row, w, S.easy && !S.res.m ? 54 : S.res.m ? 26 : 40, S.res.m || flat ? 11 : 22);
     if (S.res.m) { const room = ($('lcd').clientHeight - $('tabs').offsetHeight - $('pick').offsetHeight) * 0.66; if (d.h > room) d = Layout.draw(row, Math.max(10, Math.min(26 * w / d.w, 26) * room / d.h | 0)); if (d.w > w) d = fit(row, w, 13, 10); }
+    else { const H = $('lcd').clientHeight, y = getComputedStyle(box), room = Math.min(H * 0.74, H - $('tabs').offsetHeight - parseFloat(getComputedStyle($('entry')).minHeight || 0)) - parseFloat(y.paddingTop) - parseFloat(y.paddingBottom) - 1; if (d.h > room) d = fit(row, w, Math.max(13, (S.easy ? 54 : 40) * room / d.h | 0), 12); }   // a fraction on a short screen: all of it
     shownMarks = d.marks; const m = list && S.el && d.marks.find(m => m.i === S.el[0] && m.j === S.el[1]);
     o.innerHTML = m ? d.svg.replace('aria-hidden="true">', `aria-hidden="true"><rect class="el" x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" rx="4"/>`) : d.svg;
     o.dataset.fmt = a.fmt; box.setAttribute('aria-label', 'คำตอบ ' + textOf(S.res) + ' แตะเพื่อคัดลอก');
@@ -8092,7 +8155,7 @@ function setting(change) { const was = rests(S.row); change(); if (view() === 'c
 for (const [id, f] of [['undo', () => step(S.undo, S.redo)], ['redo', () => step(S.redo, S.undo)], ['angle', () => { const a = ['deg', 'rad', 'gra']; setAngle(a[(a.indexOf(S.set.angle) + 1) % 3]); if (open_ === 'opts') panel('opts', true); }]])
   $(id).onclick = () => { f(); render(); persist(); };
 $('easy').onclick = () => { setEasy(!S.easy); if (open_ && !wide.matches) closePanel(); else if (wide.matches) closePanel(); render(); persist(); };
-$('look').onclick = () => { setLook(isDark() ? 'light' : 'dark'); if (open_ === 'opts') panel('opts', true); }; $('hist').onclick = () => panel('hist'); $('opts').onclick = () => panel('opts'); $('mode').onclick = () => panel('mode');
+$('look').onclick = () => { setLook(isDark() ? 'light' : 'dark'); if (open_ === 'opts') panel('opts', true); }; $('hist').onclick = () => panel('hist'); $('forms').onclick = () => panel('forms'); $('opts').onclick = () => panel('opts'); $('mode').onclick = () => panel('mode');
 $('tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const { tab: k, v } = b.dataset;
   if (k === 'stype' || k === 'dtype') { panel(k); return; }
@@ -8121,10 +8184,10 @@ const btn = (k, v, t, on) => `<button class="pill" type="button" data-set="${k}"
 const tiles = list => `<div class="tiles">${list.map(([id, l, n]) => `<button class="tile" type="button" data-f="${id}">${label(l, 20)}<small>${n || ''}</small></button>`).join('')}</div>`;
 const wipe = (k, t, on) => `<button class="pill" type="button" data-wipe="${k}"${on ? '' : ' disabled'}>${t}</button>`;
 const DATA = { eq: ['สมการ', () => Object.values(S.eq).some(c => c.some(Boolean)), () => { S.eq = {}; for (const k in EQNS) S.sel[k] = 0; }], st: ['สถิติ', () => S.st.c.length, () => { S.st.c = []; S.sel.st = 0; }], mats: ['เมทริกซ์', () => Object.keys(S.mats).length, () => { S.mats = {}; }], vecs: ['เวกเตอร์', () => Object.keys(S.vecs).length, () => { S.vecs = {}; }], tb: ['ตาราง', () => S.tb.length, () => { S.tb = []; S.sel.tb = 0; }],
-  dist: ['ความน่าจะเป็น', () => S.dist.xs.length || Object.values(S.dist.v).some(Boolean), () => { S.dist.v = {}; S.dist.xs = []; for (const k in Modes.DISTS) S.sel['d' + k] = 0; }], ratio: ['อัตราส่วน', () => Object.values(S.ratio.v).some(Boolean), () => { S.ratio.v = {}; S.sel.rd = S.sel.rx = 0; }] };
+  dist: ['ความน่าจะเป็น', () => S.dist.xs.length || Object.values(S.dist.v).some(Boolean), () => { S.dist.v = {}; S.dist.xs = []; for (const k in Modes.DISTS) S.sel['d' + k] = 0; }], ratio: ['อัตราส่วน', () => Object.values(S.ratio.v).some(Boolean), () => { S.ratio.v = {}; S.sel.rd = S.sel.rx = 0; }], pct: ['เปอร์เซ็นต์', () => S.pct.some(Boolean), () => { S.pct = []; S.sel.pct = 0; }] };
 const wipes = () => S.easy ? `<div class="set"><p>ล้างข้อมูล</p><div>${wipe('hist', 'ประวัติ', S.hist.length)}</div></div>` : `<div class="set"><p>ล้างข้อมูล</p><div>${wipe('hist', 'ประวัติ', S.hist.length)}${wipe('vars', 'ตัวแปร', Object.keys(S.vars).length)}${Object.entries(DATA).map(([k, [t, has]]) => wipe(k, t, has())).join('')}</div></div>`;
 const PANELS = {
-  mode: ['โหมด', () => `<div class="modes">${Object.entries(MODES).map(([k, [en, th]]) => `<button class="tile" type="button" data-mode="${k}" aria-pressed="${!S.easy && S.mode === k}"><b>${en}</b><small>${th}</small></button>`).join('')}<button class="tile whole" type="button" data-mode="easy" aria-pressed="${S.easy}"><b>SIMPLE</b><small>เครื่องคิดเลขธรรมดา</small></button></div>`],
+  mode: ['โหมด', () => `<div class="modes">${Object.entries(MODES).map(([k, [en, th]]) => `<button class="tile" type="button" data-mode="${k}" aria-pressed="${!S.easy && S.mode === k}"><b>${en}</b><small>${th}</small></button>`).join('')}<button class="tile" type="button" data-mode="easy" aria-pressed="${S.easy}"><b>SIMPLE</b><small>เครื่องคิดเลขธรรมดา</small></button></div>`],
   stype: ['ชนิดของสถิติ', () => `<div class="modes">${TYPES.map(([k, l, th]) => `<button class="tile" type="button" data-st="${k}" aria-pressed="${S.st.type === k}">${label(l, 18)}<small>${th}</small></button>`).join('')}</div><div class="set"><p>คอลัมน์ความถี่ FREQ</p><div>${btn('freq', 'true', 'เปิด', S.st.freq)}${btn('freq', 'false', 'ปิด', !S.st.freq)}</div></div>`],
   dtype: ['ชนิดของการแจกแจง', () => `<div class="modes">${DTYPES.map(([k, l, th]) => `<button class="tile" type="button" data-dt="${k}" aria-pressed="${S.dist.type === k}"><b>${l}</b><small>${th}</small></button>`).join('')}</div>`],
   consts: ['ค่าคงที่ทางวิทยาศาสตร์', () => `<input id="q" type="search" placeholder="ค้นหาชื่อหรือสัญลักษณ์" aria-label="ค้นหาค่าคงที่" autocomplete="off" autocorrect="off" spellcheck="false"><div id="clist">${constList('')}</div>`],
@@ -8132,7 +8195,8 @@ const PANELS = {
   vars: ['ตัวแปร', () => VARS.map(v => `<div class="row vr"><button class="use" type="button" data-use="${v}" aria-label="ใส่ตัวแปร ${v}"><span class="name">${Layout.draw(['v:' + v], 25, 1).svg}</span><span class="num">${small(S.vars[v] || rat(0), [], { m: S.mode === 'base' ? 'base' : 'comp', b: S.base }, 210)}</span></button><button class="pill" type="button" data-sto="${v}" aria-label="เก็บคำตอบไว้ใน ${v}"${canStore() ? '' : ' disabled'}>เก็บคำตอบ</button></div>`).join('')],
   sto: ['เก็บคำตอบไว้ใน', () => { const a = view() === 'grid' ? null : S.ans, k = a?.m ? 'Mat' : a?.v ? 'Vct' : ''; return `<div class="tiles">${(k ? [...'ABCD'].map(c => k + c) : VARS).map(v => `<button class="tile" type="button" data-to="${v}"${canStore() || k ? '' : ' disabled'}>${label(k ? ['T:' + v] : V(v), 21)}<small>${k || !S.vars[v] ? '' : small(S.vars[v], [], { m: 'comp' }, 100)}</small></button>`).join('')}</div>`; }],
   funcs: ['คำสั่ง', () => menu().map(([h, list]) => `<h3>${h}</h3>${tiles(list)}`).join('')],
-  hist: ['ประวัติ', () => S.hist.length ? S.hist.map((h, i) => { const v = Engine.load(h.v); return v ? `<button class="row hr" type="button" data-h="${i}"><span>${Layout.draw(h.row, 18, 1).svg}</span><span class="r"><em>${[h.m && h.m !== 'comp' ? MODES[h.m]?.[0] : '', h.m === 'base' ? h.b.toUpperCase() : '', h.a && uses(h.row, ANGLED) ? ANGLE[h.a] : ''].filter(Boolean).join(' ')}</em>${h.n ? draw1(['v:' + h.n, 'eq'], 20) : ''}${small(v, h.row, h)}</span></button>` : ''; }).join('') : '<p class="none">ยังไม่มีการคำนวณ</p>'],
+  hist: ['ประวัติ', () => S.hist.length ? S.hist.map((h, i) => i).sort((a, b) => (S.hist[b].k || 0) - (S.hist[a].k || 0) || a - b).map(histRow).join('') : '<p class="none">ยังไม่มีการคำนวณ</p>'],
+  forms: ['คำตอบ', () => { const now = S.res && answerRow(S.res, S.fmt, S.row, S.eng).fmt; return shapes().map((s, k) => `<button class="row fr" type="button" data-shape="${k}" aria-pressed="${s.fmt === now}"><span>${s.n}</span><span class="v">${fit(s.row, 1e4, 21, 14).svg}</span></button>`).join(''); }],
   drg: ['หน่วยมุม', () => tiles([['uD', X('°'), 'องศา'], ['uR', ['T:▫', 'ur'], 'เรเดียน'], ['uG', ['T:▫', 'ug'], 'แกรเดียน']])],
   clr: ['ล้างข้อมูล', () => wipes().replace('<p>ล้างข้อมูล</p>', '')],
   opts: ['ตั้งค่า', () => { const s = S.set; return `
@@ -8144,6 +8208,16 @@ const PANELS = {
     <div class="set"><p>รูปแบบทศนิยม</p><div>${btn('num', 'norm', 'ปกติ', s.num === 'norm')}${btn('num', 'norm1', 'Norm 1', s.num === 'norm1')}${btn('num', 'fix', 'Fix', s.num === 'fix')}${btn('num', 'sci', 'Sci', s.num === 'sci')}${s.num.startsWith('norm') ? '' : `<span class="dig"><button class="pill" type="button" data-dig="-1" aria-label="ลดจำนวนตำแหน่ง">−</button><b>${s.digits} ตำแหน่ง</b><button class="pill" type="button" data-dig="1" aria-label="เพิ่มจำนวนตำแหน่ง">+</button></span>`}</div></div>
     <div class="set"><p>จุลภาคคั่นหลักพัน</p><div>${btn('group', 'true', 'เปิด', s.group)}${btn('group', 'false', 'ปิด', !s.group)}</div></div>${wipes()}`}`; }],
 };
+/* one line of the history: the formula opens it again, its answer goes into the formula being typed, and the dots hold the rest */
+let more = -1;
+const DOTS = '<svg viewBox="0 0 24 24"><path d="M5.500 12h.01M12 12h.01M18.500 12h.01"/></svg>', PIN = '<svg class="pin" viewBox="0 0 24 24"><path d="M9 3.500h6l-.8 6.300 3.300 3.700h-11l3.300-3.700ZM12 13.500v7"/></svg>';
+function histRow(i) {
+  const h = S.hist[i], v = Engine.load(h.v); if (!v) return ''; const ans = (h.n ? draw1(['v:' + h.n, 'eq'], 20) : '') + small(v, h.row, h), on = more === i;
+  return `<div class="row hr"><button class="hf" type="button" data-h="${i}">${Layout.draw(h.row, 18, 1).svg}</button><div class="hb"><button class="dots" type="button" data-more="${i}" aria-expanded="${on}" aria-label="เพิ่มเติม">${DOTS}</button>${h.k ? PIN : ''}<em>${[h.m && h.m !== 'comp' ? MODES[h.m]?.[0] : '', h.m === 'base' ? h.b.toUpperCase() : '', h.a && uses(h.row, ANGLED) ? ANGLE[h.a] : ''].filter(Boolean).join(' ')}</em>`
+    + (isReal(v) ? `<button class="hv" type="button" data-ins="${i}" aria-label="ใส่ ${Format.text(v)} ในสูตร"><span>${ans}</span></button>` : `<button class="hv no" type="button" data-h="${i}"><span>${ans}</span></button>`)
+    + `</div>${on ? `<div class="ha"><button class="pill" type="button" data-hcopy="${i}">คัดลอก</button><button class="pill" type="button" data-pin="${i}">${h.k ? 'เอาหมุดออก' : 'ปักหมุด'}</button><button class="pill" type="button" data-hdel="${i}">ลบ</button></div>` : ''}</div>`;
+}
+const histText = h => { const v = Engine.load(h.v); return h.m === 'base' ? Modes.baseText(BigInt(v.d.trunc().toFixed(0)), h.b) : isReal(v) ? textOf(v) : Format.text(v, h.p ? polarOf(v, true) : null); };
 const canStore = () => view() === 'grid' ? !!(S.row.length || valOf(ghost())) : view() === 'list' && S.lsel === null ? false : S.ans ? !(S.ans.m || S.ans.v) : S.row.length > 0;
 const hy = ['sinh', 'cosh', 'tanh'];
 const PQR = [['P', X('P('), 'พื้นที่ซ้ายของ t'], ['Q', X('Q('), 'ระหว่าง 0 กับ t'], ['R', X('R('), 'พื้นที่ขวาของ t']];
@@ -8181,7 +8255,7 @@ function constList(q) {
 }
 function panel(name, stay) {
   if (open_ === name && !stay && !wide.matches) return closePanel();
-  const y = stay ? $('pbody').scrollTop : 0;
+  const y = stay ? $('pbody').scrollTop : 0; if (!stay) more = -1;
   open_ = name; $('panel').hidden = false; $('panel').classList.toggle('base', wide.matches && name === beside());
   $('ptitle').textContent = PANELS[name][0]; $('pbody').innerHTML = PANELS[name][1](); $('pbody').scrollTop = y;
 }
@@ -8193,7 +8267,8 @@ $('pbody').addEventListener('input', e => { if (e.target.id === 'q') $('clist').
 /* typing from a panel while answers are on screen goes where the typing belongs */
 const typeIn = t => { if (view() === 'list') setTab(HOME[S.mode] ? HOME[S.mode] : 'calc'); token(t); closePanel(); };
 $('pbody').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  const b = e.target.closest('button') || e.target.closest('.hr')?.querySelector('.hf');   // anywhere else on a line of the history: its formula
+  if (!b) return; const d = b.dataset;
   if (d.c) typeIn('k:' + d.c);
   else if (d.cv) typeIn('cv:' + d.cv);
   else if (d.use) typeIn('v:' + d.use);
@@ -8203,7 +8278,13 @@ $('pbody').addEventListener('click', e => {
   else if (d.sto) { if (store(d.sto)) panel('vars', true); else if (S.err) closePanel(); }
   else if (d.to) { if (store(d.to)) toast('→ ' + d.to); closePanel(); }
   else if (d.f) { closePanel(); press(d.f); return; }
-  else if (d.h) { open(+d.h); if (!wide.matches) closePanel(); }
+  else if (d.h) { if (S.row.length && !S.res && view() === 'calc') remember(); open(+d.h); if (!wide.matches) closePanel(); }
+  else if (d.ins) { const h = S.hist[d.ins]; bringIn(Engine.load(h.v), h); if (!wide.matches) closePanel(); }
+  else if (d.more) { more = more === +d.more ? -1 : +d.more; panel('hist', true); }
+  else if (d.hcopy) copy(histText(S.hist[d.hcopy]));
+  else if (d.pin) { const h = S.hist[d.pin]; if (h.k) delete h.k; else h.k = 1; more = -1; panel('hist', true); }
+  else if (d.hdel) { const i = +d.hdel; S.hist.splice(i, 1); if (S.hi >= i) S.hi--; more = -1; panel('hist', true); }
+  else if (d.shape) { const s = shapes()[d.shape]; if (s) { copy(Format.line(s.row)); if (s.fmt && !S.easy) { S.fmt = s.fmt; S.eng = 0; } } }
   else if (d.set === 'freq') { reshape(() => { S.st.freq = d.v === 'true'; }); panel('stype', true); }
   else if (d.set === 'angle') { setAngle(d.v); panel('opts', true); }
   else if (d.set === 'look') { setLook(d.v); panel('opts', true); }
@@ -8211,7 +8292,8 @@ $('pbody').addEventListener('click', e => {
   else if (d.set) { setting(() => { S.set[d.set] = d.v === 'true' ? true : d.v === 'false' ? false : d.v; }); panel('opts', true); }
   else if (d.dig) { setting(() => { S.set.digits = Math.max(0, Math.min(9, S.set.digits + +d.dig)); }); panel('opts', true); }
   else if (d.wipe) {
-    if (d.wipe === 'hist') { S.hist = []; S.hi = -1; } else if (d.wipe === 'vars') S.vars = {};
+    if (d.wipe === 'hist') { const l = S.hist.filter(h => h.k); S.hist = l.length < S.hist.length ? l : []; S.hi = -1; }   // pinned ones go last
+    else if (d.wipe === 'vars') S.vars = {};
     else { if (view() === 'list') setTab(HOME[S.mode] ? HOME[S.mode] : 'data'); rememberData(); DATA[d.wipe][2](); out = null; if (S.res && uses(S.row, /^(s|m|vc):/)) fresh(); }
     panel(open_, true);
   }
@@ -8259,6 +8341,8 @@ Promise.all([document.fonts.load('400 20px "STIX Two Text"', '1πħ⁻Π•'), d
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
   addEventListener('pageshow', e => { if (e.persisted) check(); });
   if (own) setTimeout(check, 1500);
+  /* opens without a connection too, once it has been opened with one; and asks that the history and variables be kept */
+  if (own && document.querySelector('link[rel=manifest]')) { navigator.serviceWorker?.register('sw.js').catch(() => {}); if (navigator.standalone || matchMedia('(display-mode:standalone)').matches) navigator.storage?.persist?.().catch(() => {}); }
 }
 const watch = new ResizeObserver(() => { render(); }); watch.observe($('screen'));
 wide.addEventListener('change', () => { open_ = ''; closePanel(); });
